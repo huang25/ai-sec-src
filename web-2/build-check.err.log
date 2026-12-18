@@ -1,0 +1,20 @@
+Browserslist: browsers data (caniuse-lite) is 23 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[31m✗[39m Build failed in 30.51s
+[31merror during build:
+[31m[vite]: Rollup failed to resolve import "html2pdf.js" from "D:/github/ai-sec/web-2/src/views/agent-app/teaching/teaching-export.ts".
+This is most likely unintended because it can break your application at runtime.
+If you do want to externalize this module explicitly add it to
+`build.rollupOptions.external`[31m
+    at viteLog (file:///D:/github/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:46345:15)
+    at file:///D:/github/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:46403:18
+    at onwarn (file:///D:/github/ai-sec/web-2/node_modules/.vite-temp/vite.config.ts.timestamp-1794989184404-3e10b5e3784cb.mjs:299:11)
+    at file:///D:/github/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:46401:7
+    at onRollupLog (file:///D:/github/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:46393:5)
+    at onLog (file:///D:/github/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:46043:7)
+    at file:///D:/github/ai-sec/web-2/node_modules/.pnpm/rollup@4.40.2/node_modules/rollup/dist/es/shared/node-entry.js:20726:32
+    at Object.logger [as onLog] (file:///D:/github/ai-sec/web-2/node_modules/.pnpm/rollup@4.40.2/node_modules/rollup/dist/es/shared/node-entry.js:22605:9)
+    at ModuleLoader.handleInvalidResolvedId (file:///D:/github/ai-sec/web-2/node_modules/.pnpm/rollup@4.40.2/node_modules/rollup/dist/es/shared/node-entry.js:21352:26)
+    at ModuleLoader.resolveDynamicImport (file:///D:/github/ai-sec/web-2/node_modules/.pnpm/rollup@4.40.2/node_modules/rollup/dist/es/shared/node-entry.js:21410:58)
+    at async file:///D:/github/ai-sec/web-2/node_modules/.pnpm/rollup@4.40.2/node_modules/rollup/dist/es/shared/node-entry.js:21298:32[39m

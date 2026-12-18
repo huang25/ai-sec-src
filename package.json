@@ -1,0 +1,24 @@
+{
+  "name": "ai-sec",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ai-sec 开发环境统一入口：同时管理 nest-admin 与 web",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "install:all": "pnpm i:api && pnpm i:web",
+    "i:api": "pnpm -C nest-admin install",
+    "i:web": "pnpm -C web-2 install",
+    "dev": "concurrently -k -n api,web -c cyan,green \"pnpm dev:api\" \"pnpm dev:web\"",
+    "dev:no-shim": "NODE_OPTIONS= CODEBUDDY_SAFE_DELETE_ENABLED=0 pnpm dev",
+    "dev:all": "concurrently -k -n api,web,worker -c cyan,green,magenta \"pnpm dev:api\" \"pnpm dev:web\" \"pnpm dev:worker\"",
+    "dev:api": "pnpm -C nest-admin dev",
+    "dev:web": "pnpm -C web-2 dev",
+    "dev:worker": "pnpm -C pi-runtime dev",
+    "build": "pnpm -C nest-admin build && pnpm -C web-2 build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,0 +1,46 @@
+// DIN Pro 来自用户提供的 /Users/cassie/Desktop/dinpro/。
+// 仅替换数字及其分隔符的字形，中文、英文单位继续使用原界面字体。
+@font-face {
+  font-family: 'DIN Pro';
+  src: url('../assets/fonts/din-pro/DINPro-Regular.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+002B-003A, U+2212;
+}
+@font-face {
+  font-family: 'DIN Pro';
+  src: url('../assets/fonts/din-pro/DINPro-Medium.otf') format('opentype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+002B-003A, U+2212;
+}
+@font-face {
+  font-family: 'DIN Pro';
+  src: url('../assets/fonts/din-pro/DINPro-Bold.otf') format('opentype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+002B-003A, U+2212;
+}
+:root {
+  --ui-number-font: 'DIN Pro', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --ui-number-weight: 500;
+}
+
+.ay-scope.figma-console-scope .console-v02 {
+  :is(.dashboard-overview, .doc-unified-overview) .ay-stat > strong,
+  .dashboard-overview :is(.budget-allocation > strong, .budget-progress-caption, .overview-token-summary strong, .ay-distribution > strong, .ay-distribution-row > span:last-child),
+  :is(.dashboard-overview, .doc-unified-overview) .stat-number,
+  .doc-unified-overview :is(.doc-rank-index, .doc-rank-count),
+  :is(.dashboard-overview, .doc-unified-overview) svg text,
+  .teach-compact-summary dd,
+  .teach-metric-chart svg text,
+  .teach-metric-chart tbody td:not(:first-child),
+  .classroom-unified-report :is(.report-score-circle strong, .report-dimension-scores dd, .report-indicator-heading strong) {
+    font-family: var(--ui-number-font);
+    font-weight: var(--ui-number-weight);
+    font-variant-numeric: tabular-nums;
+  }
+}

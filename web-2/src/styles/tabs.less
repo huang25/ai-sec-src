@@ -1,0 +1,98 @@
+// 页内下划线标签以 API Key 管理页为基准；顶部窗口标签使用独立规范。
+.ay-scope.figma-console-scope .console-v02 {
+  --console-tab-font-size: 16px;
+  --console-tab-height: 46px;
+  --console-tab-gap: 24px;
+  --console-tab-content-gap: 20px;
+
+  :is(.ay-tabs, .console-section-tabs, .teach-report-tabs) {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--console-tab-gap);
+    min-width: 0;
+    margin: 0 0 var(--console-tab-content-gap);
+    padding: 0 0 1px;
+    border: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+  }
+
+  :is(.ay-tabs, .console-section-tabs) {
+    background: linear-gradient(var(--ui-line), var(--ui-line)) left bottom / 100% 1px no-repeat;
+  }
+
+  :is(.ay-tabs, .console-section-tabs, .teach-report-tabs) > :is(button, a) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: var(--console-tab-height);
+    height: var(--console-tab-height);
+    margin: 0;
+    padding: 0 0 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ui-muted);
+    font-size: var(--console-tab-font-size);
+    font-weight: 400;
+    line-height: 24px;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+
+    &::after { content: none; }
+    &:hover { color: var(--ui-accent); }
+
+    &:is(.active, [aria-selected='true'], [aria-current='page']) {
+      color: var(--ui-accent);
+      font-weight: 600;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--ui-accent);
+      }
+    }
+  }
+
+  .ay-tabs > button > span {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: #f4f4f6;
+    color: var(--ui-muted);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+  .ay-tabs > button:is(.active, [aria-selected='true']) > span {
+    background: var(--ui-accent-tint);
+    color: var(--ui-accent);
+  }
+
+  .ay-console-main .ant-tabs-top:not(.ant-tabs-card) {
+    > .ant-tabs-nav {
+      margin-bottom: var(--console-tab-content-gap);
+      &::before { border-color: var(--ui-line); }
+      .ant-tabs-tab {
+        height: var(--console-tab-height);
+        margin: 0;
+        padding: 0 0 10px;
+        font-size: var(--console-tab-font-size);
+        line-height: 24px;
+        .ant-tabs-tab-btn { color: var(--ui-muted); font-weight: 400; }
+        &:hover .ant-tabs-tab-btn { color: var(--ui-accent); }
+        &.ant-tabs-tab-active .ant-tabs-tab-btn { color: var(--ui-accent); font-weight: 600; text-shadow: none; }
+      }
+      .ant-tabs-tab + .ant-tabs-tab { margin-left: var(--console-tab-gap); }
+      .ant-tabs-ink-bar { height: 2px; border-radius: 2px; background: var(--ui-accent); }
+    }
+  }
+}

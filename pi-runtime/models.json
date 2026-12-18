@@ -1,0 +1,122 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "ollama": {
+      "name": "本地 Ollama（集成验证）",
+      "baseUrl": "$OLLAMA_BASE_URL",
+      "api": "openai-completions",
+      "apiKey": "ollama-local",
+      "models": [
+        {
+          "id": "qwen3.6:35b",
+          "name": "Qwen 3.6 35B · Ollama",
+          "reasoning": true,
+          "input": ["text"],
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+          "contextWindow": 32768,
+          "maxTokens": 8192
+        }
+      ]
+    },
+    "magpie": {
+      "name": "Magpie 网关（本机）",
+      "baseUrl": "http://127.0.0.1:3425/v1",
+      "api": "openai-completions",
+      "apiKey": "magpie-local-no-auth",
+      "models": [
+        {
+          "id": "qoder-cn/dfmodel",
+          "name": "DeepSeek-Flash · Qoder CN",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "qoder-cn/qfmodel",
+          "name": "Qwen3.8-Flash · Qoder CN",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "workbuddy/deepseek-v4.1-flash",
+          "name": "Deepseek-V4.1-Flash · WorkBuddy",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "trae-cn/deepseek-v4.1-flash-max",
+          "name": "DeepSeek-V4.1-Flash-Max · Trae CN",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 128000
+        }
+      ]
+    },
+    "faux": {
+      "name": "脚本化 provider（不发网络请求）",
+      "api": "faux",
+      "baseUrl": "http://localhost:0",
+      "models": [
+        {
+          "id": "faux-1",
+          "name": "Faux Model",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 128000,
+          "maxTokens": 16384
+        }
+      ]
+    }
+  },
+  "default": "magpie/qoder-cn/dfmodel"
+}

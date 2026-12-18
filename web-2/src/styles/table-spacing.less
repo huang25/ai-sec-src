@@ -1,0 +1,35 @@
+// 业务表格共用紧凑间距，覆盖页面局部样式以及 Ant 的不同密度预设。
+body:has(.figma-console-scope) {
+  --console-table-padding-y: 12px;
+  --console-table-padding-x: 16px;
+
+  :is(table.ay-table, table.gateway-dialog-table, table.teach-data-table,
+    .ant-table-container table) > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+    padding: var(--console-table-padding-y) var(--console-table-padding-x) !important;
+    line-height: 22px;
+    vertical-align: middle;
+  }
+
+  // 勾选列使用相同的上下间距；横向留白收紧，避免挤占内容列。
+  :is(table.ay-table, table.gateway-dialog-table) > :is(thead, tbody) > tr > .check-cell,
+  .ant-table-container :is(th, td).ant-table-selection-column,
+  .ant-table-container :is(th, td).ant-table-row-expand-icon-cell {
+    padding-inline: 12px !important;
+  }
+
+  // 空态与展开详情不属于数据行，保留必要的展示空间。
+  :is(table.ay-table, table.gateway-dialog-table) > tbody > tr > td.empty {
+    padding-block: 40px !important;
+  }
+  .ant-table-container .ant-table-placeholder > td {
+    padding-block: 32px !important;
+  }
+
+  // Ant 用于列宽测量的内部行必须保持零高度，不能套用数据行间距。
+  .ant-table-container table > tbody > tr.ant-table-measure-row > td {
+    height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    line-height: 0 !important;
+  }
+}

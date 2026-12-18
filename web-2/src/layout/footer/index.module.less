@@ -1,0 +1,29 @@
+.page_footer {
+  height: var(--app-footer-height);
+  margin-top: auto;
+  overflow: hidden;
+  color: var(--ui-placeholder);
+  text-align: center;
+
+  a {
+    color: var(--ui-placeholder);
+
+    &:hover {
+      color: var(--ui-text);
+    }
+  }
+
+  .page_footer_link {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+
+    a:not(:last-child) {
+      margin-right: 40px;
+    }
+  }
+
+  .copyright {
+    color: var(--ui-placeholder);
+  }
+}

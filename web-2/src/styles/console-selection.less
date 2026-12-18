@@ -1,0 +1,92 @@
+// 原生表格与组件库表格共用批量选择样式。
+body:has(.figma-console-scope) {
+  :is(.ay-table, .gateway-dialog-table) :is(th, td):has(> input[type='checkbox']),
+  .ant-table .ant-table-selection-column {
+    .ant-table-selection { display: flex; align-items: center; justify-content: center; line-height: 1; }
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  :is(.ay-table, .gateway-dialog-table) :is(th, td) > input[type='checkbox'] {
+    display: block;
+    position: relative;
+    box-sizing: border-box;
+    width: var(--ui-checkbox-size);
+    height: var(--ui-checkbox-size);
+    margin: 0 auto;
+    padding: 0;
+    vertical-align: middle;
+    accent-color: var(--ui-accent);
+    cursor: pointer;
+
+    @media (forced-colors: none) {
+      appearance: none;
+      border: 1px solid var(--ui-checkbox-border);
+      border-radius: var(--ui-checkbox-radius);
+      background: transparent;
+
+      &:checked, &:indeterminate { border-color: var(--ui-accent); background: var(--ui-accent); }
+      &:checked::after {
+        content: '';
+        position: absolute;
+        box-sizing: border-box;
+        left: 4px;
+        top: 1px;
+        width: 5px;
+        height: 9px;
+        border: solid #fff;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+      &:indeterminate::after {
+        content: '';
+        position: absolute;
+        left: 3px;
+        top: 6px;
+        width: 8px;
+        height: 2px;
+        border: 0;
+        background: #fff;
+        transform: none;
+      }
+      &:disabled { border-color: var(--ui-line); background: var(--ui-control-fill); cursor: not-allowed; }
+      &:disabled:checked, &:disabled:indeterminate { background: var(--ui-line); }
+      &:disabled:checked::after { border-color: var(--ui-muted); }
+      &:disabled:indeterminate::after { background: var(--ui-muted); }
+    }
+
+    &:hover:not(:disabled) { border-color: var(--ui-accent); }
+    &:focus-visible { outline: 2px solid var(--ui-accent-tint); outline-offset: 2px; }
+  }
+
+  .ant-table .ant-table-selection-column {
+    .ant-checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: max-content;
+      margin: 0 auto;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .ant-checkbox { top: 0; line-height: 1; }
+    .ant-checkbox-inner {
+      width: var(--ui-checkbox-size);
+      height: var(--ui-checkbox-size);
+      border: 1px solid var(--ui-checkbox-border);
+      border-radius: var(--ui-checkbox-radius);
+      background: transparent;
+    }
+    .ant-checkbox-checked .ant-checkbox-inner,
+    .ant-checkbox-indeterminate .ant-checkbox-inner { border-color: var(--ui-accent); background: var(--ui-accent); }
+    .ant-checkbox-wrapper:hover .ant-checkbox:not(.ant-checkbox-disabled) .ant-checkbox-inner { border-color: var(--ui-accent); }
+    .ant-checkbox-wrapper:hover .ant-checkbox:is(.ant-checkbox-checked, .ant-checkbox-indeterminate):not(.ant-checkbox-disabled) .ant-checkbox-inner { background: var(--ui-accent); }
+    .ant-checkbox-indeterminate .ant-checkbox-inner::after { width: 8px; height: 2px; border: 0; background: #fff; }
+    .ant-checkbox-input:focus-visible + .ant-checkbox-inner { outline: 2px solid var(--ui-accent-tint); outline-offset: 2px; }
+    .ant-checkbox-disabled .ant-checkbox-inner { border-color: var(--ui-line); background: var(--ui-control-fill); }
+    .ant-checkbox-disabled.ant-checkbox-checked .ant-checkbox-inner,
+    .ant-checkbox-disabled.ant-checkbox-indeterminate .ant-checkbox-inner { background: var(--ui-line); }
+    .ant-checkbox-disabled.ant-checkbox-checked .ant-checkbox-inner::after { border-color: var(--ui-muted); }
+    .ant-checkbox-disabled.ant-checkbox-indeterminate .ant-checkbox-inner::after { background: var(--ui-muted); }
+  }
+}

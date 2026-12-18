@@ -1,0 +1,21 @@
+# Python 生成文件
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# 虚拟环境
+.venv
+.python-version
+pyproject.toml
+uv.lock
+
+# 运行时产出（容器内由卷挂载覆盖，本地开发保留空目录结构）
+output/
+uploads/
+logs/
+
+# 编译缓存
+.temp

@@ -1,0 +1,391 @@
+/* Module-local styling; the surrounding console remains owned by AI SEC. */
+.med-app { --med-border:#e4ebf6; --med-separator:#e4ebf6; --med-danger:#c44036; --med-ok:#14845d; --med-run:#1366ec; --med-form-width:clamp(440px, 42vw, 800px); --med-label-width:80px; }
+.med-alert { margin:0 0 16px; padding:12px 16px; border:1px solid currentColor; border-radius:8px; color:var(--ay-action,#1366ec); background:#fff; overflow-wrap:anywhere; }
+.med-rejected { list-style:none; padding-left:16px; }
+.med-file-input { display:none; }
+
+/* 列表视图与外部系统管理页同款：面板内 table-toolbar + table-scroll + ay-table + 底部信息条；
+   面板用 .resource-panel 去掉卡片外壳，工具条与表格直接铺在画布上。 */
+.med-app .ay-panel .table-toolbar { padding:0 0 16px; }
+/* 「待核对 / 已核对」TAB：沿用模型服务页的 .tabs.ay-tabs，仅收敛下方与工具条的间距 */
+.med-app .med-list-tabs { margin:0 0 16px; }
+.med-app .table-toolbar .search-input { width:240px; }
+.med-app .table-scroll { border:1px solid var(--ui-line); border-radius:8px; overflow:auto; }
+.pharmacy-drug-table td,
+.pharmacy-material-table td { vertical-align:middle; }
+/* 操作列：两个列表都强制单行 + 相邻兄弟竖线分隔。
+   桌面规范的 .console-action-group 是「最多 3 列网格」，药品列表 4 个操作会换行；
+   资料列表未挂 v-table-actions，走的是 .review-row-actions 的 wrap 布局，也可能被挤换行。 */
+.med-app .ay-table .review-row-actions {
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center;
+  justify-content:center;
+  gap:0 16px !important;
+  max-width:none !important;
+  width:auto !important;
+}
+.med-app .ay-table .review-row-actions > * { flex:0 0 auto; white-space:nowrap; }
+/* 竖线画在后一项上，位置在 16px 间距正中；隐藏指令按列数生成的线，避免双线/错位 */
+.med-app .ay-table .review-row-actions > * + * { position:relative; }
+.med-app .ay-table .review-row-actions > * + *:before {
+  content:'';
+  position:absolute;
+  top:50%;
+  left:-8px;
+  width:1px;
+  height:14px;
+  transform:translateY(-50%);
+  background:var(--med-separator);
+}
+.med-app .ay-table.console-actions-table .console-action-button[data-action-divider]:before { display:none; }
+.pharmacy-dialog-text { margin:0; line-height:1.8; color:var(--ay-text,#191c21); overflow-wrap:anywhere; }
+/* 最后操作时间列：时间 + 「操作记录」按钮同行，窄屏可换行 */
+.review-time-cell { display:flex; flex-wrap:wrap; align-items:center; gap:8px; white-space:nowrap; }
+/* 操作记录弹窗（Modal 传送到 body，不能用 .med-app 作用域）：记录多时内部滚动 */
+.pharmacy-log-scroll { max-height:360px; overflow:auto; }
+/* 固定表格布局 + colgroup 定宽：表头与列值严格按列对齐；同时覆盖 .ay-table 的 min-width:700px */
+.ay-table.pharmacy-log-table { width:100%; min-width:0; table-layout:fixed; }
+.ay-table.pharmacy-log-table th,
+.ay-table.pharmacy-log-table td { text-align:left; vertical-align:middle; }
+.ay-table.pharmacy-log-table th { white-space:nowrap; }
+.ay-table.pharmacy-log-table td { white-space:normal; overflow-wrap:anywhere; }
+.ay-table.pharmacy-log-table .pharmacy-log-time { white-space:nowrap; }
+.pharmacy-log-comment { display:block; margin-top:4px; font-size:12px; color:var(--ay-muted); white-space:normal; overflow-wrap:anywhere; }
+.med-file-name { display:block; margin-top:4px; font-size:12px; color:var(--ay-muted); overflow-wrap:anywhere; }
+/* 识别状态：沿用 console 状态点语义，点位色随文字（进行中 / 失败为页面局部补充） */
+.med-app .status.running { color:var(--med-run); }
+.med-app .status.running .dot { background:var(--med-run); }
+.med-app .status.failed { color:var(--med-danger); }
+.med-app .status.failed .dot { background:var(--med-danger); }
+/* 识别状态列：状态文字 + 「重新识别」图标按钮同行 */
+.med-status-cell { display:inline-flex; align-items:center; gap:6px; }
+.med-icon-btn { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; padding:0; border:0; border-radius:4px; background:transparent; color:var(--ay-action,#1366ec); cursor:pointer; }
+.med-icon-btn:hover:not(:disabled) { background:#eef3fd; }
+.med-icon-btn:focus-visible { outline:2px solid var(--ay-action,#1366ec); outline-offset:1px; }
+.med-icon-btn:disabled { color:#a8b3c6; cursor:not-allowed; }
+.med-icon-btn .icon { width:14px; height:14px; }
+.med-icon-btn .icon.spinning { animation:med-spin 900ms linear infinite; }
+/* 登记审核详情 */
+.med-back { display:inline-flex; gap:4px; margin-bottom:4px; font-size:12px; }
+.med-review { position:relative; display:flex; align-items:stretch; gap:12px; min-width:0; margin-top:0; flex:1; min-height:0; }
+/* 分栏拖拽条：16px 命中区 + 负外边距，视觉间距收敛到 8px */
+.med-splitter { position:relative; flex:0 0 16px; margin:0 -16px; cursor:col-resize; touch-action:none; }
+.med-splitter:after { content:''; position:absolute; top:0; bottom:0; left:50%; width:2px; transform:translateX(-50%); border-radius:2px; background:var(--med-separator); transition:background 150ms; }
+.med-splitter:hover:after, .med-splitter:focus-visible:after { background:var(--ay-action,#1366ec); }
+.med-splitter:focus-visible { outline:none; }
+/* 单栏：只保留一栏（按钮在各自面板标题行内，单栏时反向图标用于恢复双栏），Esc 同样返回双栏 */
+.med-review.is-pdf-only .med-form,
+.med-review.is-fields-only .med-pdf-viewer,
+.med-review.is-pdf-only .med-splitter,
+.med-review.is-fields-only .med-splitter { display:none; }
+.med-review.is-fields-only .med-form { width:100%; }
+/* 面板折叠按钮：相对面板绝对定位在左上 / 右上角，不参与标题行与搜索行的排版；
+   箭头方向固定（左栏向左、右栏向右），含义靠 title 区分「收起本栏 / 恢复双栏」 */
+.med-panel-toggle { position:absolute; top:50%; transform:translateY(-50%); z-index:2; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; border:0; border-radius:4px; background:transparent; color:var(--ay-muted); cursor:pointer; }
+/* 按钮相对「原文标题行 / 搜索工具行」定位（两行都是 48px 高），
+   top:50% + translateY(-50%) 保证与同排控件、输入框垂直居中 */
+.med-pdf-head, .med-form-tools { position:relative; }
+.med-pdf-head > .med-panel-toggle { left:8px; }
+.med-form-tools > .med-panel-toggle { right:8px; left:auto; }
+/* 单栏时按钮挪到被收起那一侧的顶角：左栏独占 → 右上角；右栏独占 → 左上角；
+   同时把该侧内边距换成 40px 给按钮让位、另一侧收回 12px */
+.med-pdf-head.is-solo { padding:0 40px 0 12px; }
+.med-pdf-head.is-solo > .med-panel-toggle { right:8px; left:auto; }
+.med-form-tools.is-solo { padding:0 12px 0 40px; }
+.med-form-tools.is-solo > .med-panel-toggle { left:8px; right:auto; }
+.med-panel-toggle:hover { background:#eef3fd; color:var(--ay-action,#1366ec); }
+.med-panel-toggle:focus-visible { outline:2px solid var(--ay-action,#1366ec); outline-offset:1px; }
+.med-panel-toggle .icon { width:14px; height:14px; }
+/* 页头全屏按钮：图标 + 文字标签，与相邻 ay-btn-small 等高；覆盖全局 .ay-btn 的 30px 间距 */
+.med-head-icon-btn { gap:6px; padding:0 12px; min-width:0; justify-content:center; }
+.med-head-icon-btn .icon { width:14px; height:14px; }
+/* 全屏：只铺满「原文 + 字段」两栏区域，顶部留一条工具带放退出按钮 */
+.med-review:fullscreen,
+.med-review:-webkit-full-screen { padding:12px; padding-top:44px; background:var(--ui-canvas,#f7f7fc); }
+.med-fullscreen-exit { position:absolute; top:10px; right:14px; z-index:20; display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border:1px solid var(--ui-line,#e9e9f0); border-radius:6px; background:#fff; color:var(--ui-secondary,#4d4d4d); font-size:12px; box-shadow:0 2px 8px #6788c51f; cursor:pointer; }
+.med-fullscreen-exit:hover { border-color:var(--ay-action,#1366ec); color:var(--ay-action,#1366ec); }
+.med-fullscreen-exit .icon { width:14px; height:14px; }
+/* 全屏内的下拉弹层 / 确认弹窗挂载点：绝对定位，不参与两栏 flex 布局 */
+.med-review:fullscreen > :is(.semi-portal, .ant-modal-root),
+.med-review:-webkit-full-screen > :is(.semi-portal, .ant-modal-root) { position:absolute; }
+/* 页头在面板外：不参与两栏拉伸，固定高度 */
+.console-v02 .med-app:has(.med-review) > .med-detail-head { flex-shrink:0; margin-bottom:6px; }
+/* 核对页两栏面板：抵掉通用 .ay-panel 的 10px 白色描边、24px 圆角与 18px 下边距，
+   否则两个面板四周会多出一圈“假 padding”，并与底部留白叠加 */
+.console-v02 .med-review > .ay-panel.ay-panel {
+  margin-top:0;
+  margin-bottom:0;
+  border:1px solid var(--med-border);
+  border-radius:12px;
+  box-shadow:0 6px 20px #6788c51a;
+}
+/* 详情面板吃满：清掉控制台通用 .ay-panel-inner 的 20px 24px 内边距，
+   否则面板四周会出现一圈空白（底部尤其明显，页脚下方留一大块白） */
+.console-v02 .med-review > .ay-panel.ay-panel > .ay-panel-inner.ay-panel-inner { border-radius:11px; padding:0; }
+/* 详情页吃满主区域，不出整页滚动条：把 .ay-console-main 变成 flex column，
+   heading 固定高度，TabsView 填满剩余；底部留白从全局 40px 收到 8px。
+   列表视图仍跟随页面滚动，与外部系统管理页一致。
+   ⚠ 必须带壳层前缀：figma-console.less 用
+   `.ay-scope.figma-console-scope .ay-page.ay-console.console-v02 > .ay-console-main`
+   以 (0,6,0) 设置了 overflow:auto / padding:32px 40px 40px，
+   而原来这里的选择器只有 (0,3,0)，被整体压住 —— 于是 overflow:hidden 从未生效、
+   详情页照样整页滚动，PDF 页高（aspect-ratio 由宽度推导）又把主区撑出滚动条，
+   滚动条一出现宽度变化就形成抖动闭环。
+   这里用同前缀 + :has 提到 (0,7,0)，确保压过壳层。 */
+.ay-scope.figma-console-scope .ay-page.ay-console.console-v02 .ay-console-main:has(.med-review) {
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow:hidden;
+  padding-top:16px;
+  padding-bottom:8px;
+}
+.ay-scope.figma-console-scope .ay-page.ay-console.console-v02 .ay-console-main:has(.med-review) > .ay-console-heading { flex-shrink:0; margin-bottom:8px; }
+.ay-scope.figma-console-scope .ay-page.ay-console.console-v02 .ay-console-main:has(.med-review) > .tabs-view { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; }
+.ay-scope.figma-console-scope .ay-page.ay-console.console-v02 .ay-console-main:has(.med-review) .tabs-view-content { flex:1; min-height:0; padding:0; overflow:hidden; }
+/* pharmacy-drug-manager 填满 tabs-view-content */
+.ay-scope.figma-console-scope .ay-page.ay-console.console-v02 .pharmacy-drug-manager:has(.med-review) { display:flex; flex-direction:column; height:100%; min-height:0; overflow:hidden; }
+.ay-scope.figma-console-scope .ay-page.ay-console.console-v02 .med-app:has(.med-review) { display:flex; flex-direction:column; flex:1; min-height:0; overflow:hidden; }
+
+.med-chapter { flex:1; min-width:0; }
+.med-chapter > .ay-panel-inner { display:flex; flex-direction:column; min-height:0; padding:0 24px 20px; }
+.med-chapter-tabs { display:flex; align-items:center; gap:26px; height:56px; padding:0; margin:0 0 16px; border-bottom:1px solid var(--med-separator); }
+.med-chapter-tabs button { position:relative; height:100%; padding:0; border:0; background:none; font-size:14px; color:var(--ay-muted); }
+.med-chapter-tabs button[aria-selected=true] { color:var(--ay-action,#1366ec); font-weight:600; }
+.med-chapter-tabs button[aria-selected=true]:after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:3px; border-radius:3px; background:var(--ay-action,#1366ec); }
+.med-chapter-body { flex:1; min-height:440px; overflow:auto; padding:20px; border:1px solid var(--med-border); border-radius:12px; background:#fbfdff; }
+.med-chapter-body pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font-family:inherit; font-size:14px; line-height:2; }
+.med-form { position:relative; width:var(--med-form-width); flex-shrink:0; display:flex; flex-direction:column; min-height:0; container-type:inline-size; }
+.med-form > .ay-panel-inner { display:flex; flex-direction:column; flex:1; min-height:0; padding:0; }
+/* 面板首行：搜索 + 筛选，与左栏「原文预览」标题行同高（48px，压缩纵向占位） */
+/* 工具行与字段控件同尺寸：48px 行高 + 32px 控件，上下各留 8px 呼吸 */
+.med-form-tools { display:flex; align-items:center; gap:8px; height:48px; padding:0 40px 0 12px; border-bottom:1px solid var(--med-separator); }
+.med-app .med-form-tools .search-input { flex:1; min-width:0; }
+/* 搜索 / 筛选控件压到 32px，与面板内字段输入框同高（控制台默认 38px） */
+.med-app .med-form-tools .console-control.semi-input-wrapper,
+.med-app .med-form-tools .console-control.semi-select { height:32px; min-height:32px; }
+.med-app .med-form-tools .console-control.semi-select .semi-select-selection { min-height:30px; }
+/* 顶部留 12px：搜索/筛选行与下方字段列表拉开距离，不再贴边 */
+.med-form-body { flex:1; overflow:auto; min-height:0; padding:12px 12px 10px; }
+.med-form-row { display:grid; grid-template-columns:var(--med-label-width) minmax(0,1fr); align-items:center; gap:6px; padding:4px 0; }
+.med-form-row > label { font-size:12px; line-height:1.5; color:var(--ay-muted); }
+.med-form-row > label b { margin-left:2px; color:var(--med-danger); }
+/* 字段控件对齐列表页搜索条件的紧凑版：32px 高、浅灰填充 + 可见细边框、13px 字号；
+   聚焦沿用 .search-input:focus-within 的强调色边框 + 2px 柔光圈，不再用 outline 内描边。 */
+.med-form-row input:not([type=radio],[type=checkbox]),
+.med-form-row select,
+.med-form-row textarea {
+  width:100%;
+  height:32px;
+  padding:0 10px;
+  border:1px solid var(--ui-line,#e9e9f0);
+  border-radius:var(--ui-control-radius,6px);
+  background:var(--ui-control-fill,#f6f7fa);
+  color:var(--ui-text,#191c21);
+  font-family:inherit;
+  font-size:13px;
+  line-height:20px;
+}
+.med-form-row input::placeholder,.med-form-row textarea::placeholder { color:var(--ui-placeholder,#999); }
+.med-form-row select option { color:var(--ui-text,#191c21); background:#fff; }
+/* 文本域不锁高，长文本字段保留纵向拖拽 */
+.med-form-row textarea { height:auto; min-height:76px; padding:8px 10px; resize:vertical; }
+.med-form-row input:not([type=radio],[type=checkbox]):hover,
+.med-form-row select:hover,
+.med-form-row textarea:hover { background:var(--ui-control-hover,#eeeef6); }
+.med-form-row input:not([type=radio],[type=checkbox]):focus,
+.med-form-row select:focus,
+.med-form-row textarea:focus { outline:none; border-color:var(--ay-action,#1366ec); box-shadow:0 0 0 2px #4a53f814; }
+.med-form-row input:not([type=radio],[type=checkbox]):disabled,
+.med-form-row select:disabled,
+.med-form-row textarea:disabled { background:#f1f3f7; border-color:var(--ui-line,#e9e9f0); color:var(--ui-muted); cursor:not-allowed; }
+.med-form-row.error input:not([type=radio],[type=checkbox]),.med-form-row.error select,.med-form-row.error textarea { border-color:var(--med-danger); }
+.med-form-row.error input:not([type=radio],[type=checkbox]):focus,.med-form-row.error select:focus,.med-form-row.error textarea:focus { border-color:var(--med-danger); box-shadow:0 0 0 2px #c4403626; }
+/* 字段下拉：ConsoleSelect（Semi Select，参考业务基础数据页标签筛选器），
+   高度与同排输入框一致 32px；Semi 默认 38px 来自 .console-control 的 min-height，
+   这里按模块优先级覆盖，并保留可见细边框与同样的 hover / focus 反馈。
+   弹层内搜索命中词的样式统一在 console-controls.less 的 .console-select-dropdown 里处理 */
+.med-select-wrap { display:block; min-width:0; }
+.med-form-row .med-select-wrap .console-control.semi-select { width:100%; }
+.med-form-row .med-field-select.semi-select {
+  min-height:32px;
+  height:32px;
+  border:1px solid var(--ui-line,#e9e9f0);
+  border-radius:var(--ui-control-radius,6px);
+  background:var(--ui-control-fill,#f6f7fa);
+  font-size:13px;
+}
+.med-form-row .med-field-select.semi-select .semi-select-selection { min-height:30px; margin-left:10px; font-size:13px; color:var(--ui-text,#191c21); }
+.med-form-row .med-field-select.semi-select .semi-select-selection-placeholder { color:var(--ui-placeholder,#999); }
+.med-form-row .med-field-select.semi-select:not(.semi-select-disabled):hover { border-color:var(--ui-line,#e9e9f0); background:var(--ui-control-hover,#eeeef6); }
+.med-form-row .med-field-select.semi-select:is(.semi-select-open,.semi-select-focus) { border-color:var(--ay-action,#1366ec); background:var(--ui-control-fill,#f6f7fa); box-shadow:0 0 0 2px #4a53f814; }
+.med-form-row .med-field-select.semi-select-disabled { background:#f1f3f7; border-color:var(--ui-line,#e9e9f0); }
+.med-form-row.error .med-field-select.semi-select:not(.semi-select-disabled) { border-color:var(--med-danger); }
+.med-form-row.error .med-field-select.semi-select:not(.semi-select-disabled):is(.semi-select-open,.semi-select-focus) { box-shadow:0 0 0 2px #c4403626; }
+/* 数字输入：前后缀与输入框同一行，不被挤成两行 */
+.med-number-wrap { display:flex; align-items:center; gap:8px; min-width:0; }
+.med-number-wrap input { flex:1; min-width:0; }
+/* 复选/单选控件保持固有尺寸，不被 input 的 width:100% 拉伸 */
+.med-form-row input[type=checkbox],.med-form-row input[type=radio] { width:15px; height:15px; padding:0; margin:0; flex:0 0 auto; }
+.med-radio-group { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; min-height:32px; }
+.med-radio { display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--ui-text,#191c21); }
+.med-radio input { accent-color:var(--ay-action,#1366ec); }
+.med-switch { display:inline-flex; align-items:center; gap:8px; min-height:32px; padding:0; border:0; background:none; font-size:13px; color:var(--ui-muted); }
+.med-switch i { position:relative; width:44px; height:24px; border-radius:999px; background:#d6deea; transition:background 180ms; }
+.med-switch i:after { content:''; position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgb(0 0 0 / 20%); transition:transform 180ms; }
+.med-switch[aria-checked=true] i { background:var(--ay-action,#1366ec); }
+.med-switch[aria-checked=true] i:after { transform:translateX(20px); }
+.med-switch:disabled { cursor:not-allowed; opacity:.6; }
+.med-form-hint { margin:8px 0 0; padding:6px 10px; border-radius:6px; background:#fdeeec; color:var(--med-danger); font-size:12px; line-height:1.6; }
+/* 页脚（暂存/通过）：与上方字段列表拉开距离，底部贴住面板边但有 10px 呼吸 */
+.med-form-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-top:1px solid var(--med-separator); }
+.med-form-footer > div { display:flex; gap:8px; }
+.med-form-footer .muted { font-size:12px; }
+
+/* 资料管理：对齐「业务基础数据 → 管理数据」——页头在面板外（返回 + 名称），
+   面板内只有工具栏 / 表格 / 分页 / 信息条。 */
+.med-detail-head { display:flex; flex-direction:column; align-items:flex-start; gap:2px; margin-bottom:2px; }
+/* 药品名与右侧按钮组同一行，名称在左、按钮在右；
+   全局 .ay-actions 自带 30px 上边距，会把按钮组压到药名下方，这里清掉 */
+.med-detail-head-row { display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%; flex-wrap:wrap; }
+.med-app .med-detail-head-row > .ay-actions { margin-top:0; margin-block:0; }
+.med-detail-head-main { display:flex; align-items:center; gap:12px; flex-wrap:wrap; min-width:0; }
+.med-detail-head-main .muted { font-size:12px; white-space:nowrap; }
+.med-detail-head h2 { margin:0; font-size:18px; line-height:26px; }
+/* 页头节点：label + badge 成组展示，避免只给节点名看不懂含义 */
+.med-node-tag { display:inline-flex; align-items:center; gap:6px; flex-shrink:0; }
+.med-node-tag-label { font-size:12px; color:var(--ay-muted); white-space:nowrap; }
+.med-app .med-detail-head .med-back { margin-bottom:0; }
+/* 「切换药品」下拉前的 label */
+.med-detail-head-switch { display:inline-flex; align-items:center; gap:8px; flex-shrink:0; }
+.med-field-label { font-size:12px; color:var(--ay-muted); white-space:nowrap; }
+.med-app .table-toolbar .muted { font-size:12px; white-space:nowrap; }
+/* 表头吸顶 + 面板内滚动：collapse 下吸顶 th 拿不到上下边框，改 separate 让边框随单元格走 */
+.console-v02 .med-app table.pharmacy-material-table { border-collapse:separate; border-spacing:0; }
+.med-app .pharmacy-material-table thead th { position:sticky; top:0; z-index:2; background:var(--ui-table-head,#f6f7fb); }
+.med-app .med-materials-scroll { max-height:62vh; }
+/* 行内分类下拉与单元格高度对齐 */
+.med-app .pharmacy-material-table .semi-select { font-size:13px; }
+/* 切换药品下拉：命中片段默认是浏览器 <mark>（黄底黑字），在下拉里会显得与整行错位；
+   改为强调色文字并保持基线对齐 */
+.med-drug-dropdown .semi-select-option { text-align:left; }
+.med-drug-dropdown .semi-select-keyword {
+  display:inline;
+  padding:0;
+  margin:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--ay-action,#1366ec);
+  font-weight:600;
+  line-height:inherit;
+  vertical-align:baseline;
+}
+.med-check { width:44px; }
+.med-check input { width:15px; height:15px; accent-color:var(--ay-action,#1366ec); }
+/* 药品列表的批量重试勾选列（有状态筛选的口径下常显）：列宽与资料列表一致，单元格居中 */
+.med-app .pharmacy-drug-table .med-check { text-align:center; }
+/* 资料预览（ConsoleDialog + workflow-surface 内；令牌用 --ui-line，弹窗 teleport 后仍可取到） */
+.med-preview-body { height:min(64vh,560px); border:1px solid var(--ui-line); border-radius:8px; background:#f7faff; overflow:auto; }
+.med-preview-body img { display:block; max-width:100%; margin:0 auto; }
+.med-preview-body iframe { width:100%; height:100%; border:0; }
+
+/* PDF 原文预览栏（左栏，替代原章节 tab） */
+.med-pdf-viewer { position:relative; flex:1; min-width:0; display:flex; flex-direction:column; min-height:0; }
+.med-pdf-viewer > .ay-panel-inner { display:flex; flex-direction:column; flex:1; min-height:0; padding:0; }
+/* 与右栏工具行同高，两栏顶部工具条的分隔线对齐 */
+.med-pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; height:48px; padding:0 12px 0 40px; border-bottom:1px solid var(--med-separator); }
+.med-pdf-head h3 { margin:0; font-size:14px; }
+/* 文件名放在面板标题右侧，过长省略，完整名称看 title */
+.med-pdf-meta { display:flex; align-items:center; justify-content:flex-end; gap:10px; flex:1; min-width:0; }
+.med-pdf-file { min-width:0; overflow:hidden; font-size:12px; color:var(--ay-muted); text-overflow:ellipsis; white-space:nowrap; }
+.med-pdf-meta .muted { flex-shrink:0; font-size:12px; white-space:nowrap; }
+/* overscroll-behavior：滚轮缩放由 JS 接管，避免滚动链把缩放手势传给外层
+   scrollbar-gutter：页高由 aspect-ratio 从宽度推导，滚动条一旦占宽度会形成
+   「出现→宽度变小→高度变矮→不再溢出→消失→变高→又溢出」的死循环，滚动条持续抖动 */
+.med-pdf-body { position:relative; flex:1; min-height:0; overflow:auto; background:#525659; border-radius:0 0 11px 11px; overscroll-behavior:contain; scrollbar-gutter:stable; }
+/* 老 Safari 不支持 scrollbar-gutter：退化成常驻纵向滚动条，同样不会被「占宽度」打断 */
+@supports not (scrollbar-gutter: stable) {
+  .med-pdf-body { overflow-y:scroll; }
+}
+/* 内容溢出时（放大 >100% 或旋转后变宽）才提示可拖动，未溢出不给 grab 光标 */
+.med-pdf-body.is-pannable { cursor:grab; }
+.med-pdf-body.is-panning { cursor:grabbing; user-select:none; }
+.med-pdf-pages { display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 0; }
+/* 放大后内容可能超出面板宽度：左对齐 + 横向滚动，避免 flex 居中把左侧裁掉 */
+.med-pdf-pages.is-zoomed { align-items:flex-start; padding:8px; }
+/* 原文页外层定位盒：宽度随缩放（上限 820px 同步放大），高度由行内 aspect-ratio 决定，
+   旋转不改变布局盒的语义，高亮按 frame 的 offsetWidth/offsetHeight 计算 */
+.med-pdf-page-frame { position:relative; flex-shrink:0; width:100%; overflow:hidden; background:#fff; border-radius:2px; box-shadow:0 2px 8px rgb(0 0 0 / 25%); }
+.med-pdf-page { position:absolute; inset:0; margin:auto; display:block; }
+/* 原文预览工具栏：与标题行同高，24px 图标按钮 */
+.med-pdf-tools { display:inline-flex; align-items:center; gap:2px; flex-shrink:0; }
+.med-pdf-tool { display:inline-flex; align-items:center; justify-content:center; height:24px; min-width:24px; padding:0; border:0; border-radius:4px; background:transparent; color:var(--ay-muted); font-size:12px; cursor:pointer; }
+.med-pdf-tool:hover:not(:disabled) { background:#eef3fd; color:var(--ay-action,#1366ec); }
+.med-pdf-tool:disabled { opacity:.4; cursor:not-allowed; }
+.med-pdf-tool .icon { width:14px; height:14px; }
+.med-pdf-zoom { min-width:44px; padding:0 4px; font-variant-numeric:tabular-nums; }
+.med-pdf-placeholder { display:flex; align-items:center; justify-content:center; height:100%; min-height:440px; }
+.med-pdf-highlight { position:absolute; border:1.5px solid #ff6b00; border-radius:3px; background:rgba(255,107,0,0.15); pointer-events:none; opacity:0; transition:opacity 150ms; z-index:10; }
+
+/* 章节 tab 隐藏（保留代码，仅隐藏显示） */
+.med-chapter-hidden { display:none !important; }
+
+/* 字段核对 — 分组折叠 */
+.med-field-group { margin-bottom:4px; }
+.med-group-header { display:flex; align-items:center; gap:8px; width:100%; padding:4px; border:0; background:none; font-size:12px; font-weight:600; color:var(--ay-text,#191c21); cursor:pointer; text-align:left; }
+.med-group-header:hover { background:#f7f9fd; border-radius:6px; }
+.med-group-arrow { display:inline-block; font-size:10px; color:var(--ay-muted); transition:transform 200ms; }
+.med-group-arrow.expanded { transform:rotate(90deg); }
+.med-group-label { flex:1; }
+/* 通过前确认弹窗（ConsoleDialog + workflow-surface 内） */
+.med-confirm-list { display:grid; gap:10px; margin:0; }
+.med-confirm-list > div { display:flex; align-items:baseline; gap:12px; }
+.med-confirm-list dt { flex:0 0 72px; font-size:12px; color:var(--ui-muted,#8a919e); }
+.med-confirm-list dd { margin:0; font-size:13px; color:var(--ui-text,#1a1a1a); overflow-wrap:anywhere; }
+.med-confirm-warn { margin:14px 0 0; font-size:12px; line-height:1.7; color:#c44036; }
+/* 确认框里的关键数字行（如导出「将导出 N 条」）：整行浅底强调，数量放大加粗。
+   水平 padding 用等量负 margin 抵消，保证标签列与下方各行左对齐、基线一致 */
+.med-confirm-list > div.is-highlight { margin:0 -10px; padding:8px 10px; border-radius:8px; background:#eef4ff; }
+.med-confirm-list > div.is-highlight dt { color:var(--ay-action,#1366ec); }
+.med-confirm-list > div.is-highlight dd { color:var(--ay-action,#1366ec); font-weight:600; }
+.med-confirm-list > div.is-highlight dd strong { font-size:16px; }
+.med-confirm-ok { margin:14px 0 0; font-size:12px; line-height:1.7; color:#2f9e6e; }
+/* 批量重试确认弹窗的「将重试药品名」清单：条数多时限高滚动，弹窗不被撑高 */
+.med-retry-list { margin:10px 0 0; padding:8px 12px; max-height:168px; overflow:auto; list-style:none; border:1px solid var(--ui-line,#e4ebf6); border-radius:8px; background:#f8fafd; font-size:12px; line-height:1.9; color:var(--ui-text,#1a1a1a); }
+.med-retry-list li { overflow-wrap:anywhere; }
+.med-retry-list li + li { border-top:1px solid var(--ui-line,#eef2f8); }
+.med-group-body { padding:0 0 2px; }
+
+/* OCR 状态点 */
+.med-ocr-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+.med-ocr-dot.ok { background:var(--med-ok); }
+.med-ocr-dot.derived { background:#e8a317; }
+.med-ocr-dot.missing { background:#d6deea; }
+
+/* 刷新按钮：加载中图标旋转 */
+@keyframes med-spin { to { transform:rotate(360deg); } }
+.ay-btn .icon.spinning { animation:med-spin 900ms linear infinite; }
+
+@media (max-width:1180px) {
+  .med-review { flex-direction:column; }
+  .med-form { width:100%; }
+  .med-form-body { min-height:0; }
+  .med-splitter { display:none; }
+  .med-chapter-body { max-height:360px; }
+}
+/* 右栏被拖窄（或窄屏）时，字段行改标签上置、输入占满整行；
+   阈值 430 < 默认最小宽 440，避免默认宽度就退化成上下布局 */
+@container (max-width: 430px) {
+  .med-form-row { grid-template-columns:1fr; gap:6px; align-items:start; }
+}
+@media (max-width:768px) {
+  .med-app .table-toolbar .search-input { width:100%; }
+  .med-app .table-toolbar .ay-actions { width:100%; }
+  .med-form-row { grid-template-columns:1fr; gap:6px; }
+  .med-chapter-tabs { gap:16px; overflow:auto; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .med-switch i,.med-switch i:after { transition:none; }
+  .ay-btn .icon.spinning,.med-icon-btn .icon.spinning { animation:none; }
+}

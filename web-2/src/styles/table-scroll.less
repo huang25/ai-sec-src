@@ -1,0 +1,26 @@
+// 表格只承接横向滚动；所有行随页面或弹窗内容一起纵向展开。
+body:has(.figma-console-scope) {
+  :is(.console-data-table, .ant-table-wrapper) { min-width: 0; max-width: 100%; }
+  :is(table.ay-table, table.gateway-dialog-table) :is(th, td), .ant-table-cell {
+    overflow-wrap: anywhere;
+  }
+  // 超长名称与标识仍留在各自单元格内，操作菜单保留独立的浮层空间。
+  :is(table.ay-table, table.gateway-dialog-table) :is(th, td):not(.console-actions-cell, [colspan]) {
+    overflow: hidden;
+  }
+  table.ay-table .model-cell strong { white-space: normal; }
+  :is(.table-scroll, .ay-table-wrap, .gateway-dialog-table-scroll,
+    .doc-stat-table-scroll, .doc-access-table-wrap, .ant-table-body, .ant-table-content) {
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-y: auto;
+  }
+
+  // 固定列投影不能超出最后一行，否则多出的 1px 会产生竖向滚动条。
+  :is(.console-actions-cell, .ant-table-cell-fix-left-first, .ant-table-cell-fix-left-last,
+    .ant-table-cell-fix-right-first, .ant-table-cell-fix-right-last)::after {
+    bottom: 0 !important;
+  }
+}

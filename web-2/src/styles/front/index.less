@@ -1,0 +1,102 @@
+/**
+ * front 原型样式基线（全局唯一来源）
+ *
+ * 本目录是 `front/` 原型样式的**只读副本**，由 front 原样复制而来：
+ *   style.css        ← front/style.css                          （控制台紧凑层 + 业务原子类）
+ *   aliyun.css       ← front/adaptations/aliyun-v0.2-global/    （最终确认的视觉基线）
+ *   shell.css        ← front/adaptations/aliyun-v0.2-global/    （壳层 console-v02 覆盖）
+ *   components.css   ← front/adaptations/aliyun-v0.2-global/    （业务组件覆盖）
+ *   gateway-v2.css   ← front/gateway-v2.css
+ *   gateway-session.css ← front/gateway-session.css
+ *   document-space.css  ← front/document-space.css
+ *   date-range.css   ← front/date-range.css
+ *
+ * 复用方式：页面最外层用 `<FrontScope>`（即 `.ay-scope > .ay-page.console-v02`），
+ * 即可直接使用 front 的类名，不需要逐页复制样式。
+ *
+ * 关键点：
+ * 1. 全部样式通过 Less 嵌套收敛在 `.ay-scope` 下，编译后每条选择器都带该前缀，
+ *    因此**不会泄漏到没有 .ay-scope 的页面，也不会命中 antdv 组件结构**。
+ * 2. 原文件里的 `:root` 嵌套后成为死选择器，令牌改为在 `.ay-scope` 上显式重声明。
+ * 3. `@keyframes` 无法嵌套（嵌套即失效），统一在文件顶层的全局作用域声明一次。
+ */
+
+/* ---- 顶层动画（嵌套会失效，必须留在全局） ---- */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    margin-top: -6px;
+  }
+  to {
+    opacity: 1;
+    margin-top: 0;
+  }
+}
+
+@keyframes ay-content-reveal {
+  from {
+    opacity: 0.3;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ay-scope {
+  /* ---- aliyun.css 的 :root 令牌 ---- */
+  --ay-text: #191c21;
+  --ay-muted: #626975;
+  --ay-action: #1366ec;
+  --ay-blue: #2197ff;
+  --ay-violet: #6b5cff;
+  --ay-border: #dce5f2;
+  --ay-panel: #fff;
+  --ay-glow-blue: #b5d7ff;
+  --ay-glow-violet: #ddd5ff;
+  --ay-gradient: linear-gradient(110deg, #6b5cff, #326cff 55%, #2197ff);
+  --ay-radius: 24px;
+  --ay-feedback: 180ms;
+  --ay-switch: 300ms;
+
+  /* ---- style.css 的 :root 令牌（含 components.css 未覆盖的项） ---- */
+  --text: #191c21;
+  --muted: #777f8b;
+  --surface: #fff;
+  --page: #f6f7f9;
+  --border: #e8ebef;
+  --orange: #ff6a00;
+  --orange-dark: #bc4900;
+  --orange-tint: #fff4eb;
+  --blue: #1366ec;
+  --green: #14845d;
+  --focus: #1366ec;
+  --sidebar: 220px;
+  --top: 64px;
+
+  /* ---- front 原型样式（保持原导入顺序，后导入者优先） ---- */
+  @import (less) './style.css';
+  @import (less) './aliyun.css';
+  @import (less) './shell.css';
+  @import (less) './components.css';
+  @import (less) './gateway-v2.css';
+  @import (less) './gateway-session.css';
+  @import (less) './document-space.css';
+  @import (less) './date-range.css';
+}
+
+/* Ant Design overlays teleport to body, outside .ay-scope. Selectors are
+ * restricted to explicitly marked gateway components. */
+@import (less) './gateway-overrides.css';

@@ -1,0 +1,64 @@
+// 以创建密钥按钮为全局主按钮规范，兼容原型按钮和组件库按钮。
+body:has(.figma-console-scope, .login-box) {
+  :is(.ay-btn, .ant-btn-primary, .ant-btn-default, .ant-btn-dashed)[class]:not(.ant-btn-icon-only, .ant-btn-circle, .icon-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: var(--ui-button-height);
+    min-height: var(--ui-button-height);
+    min-width: 82px;
+    padding: 0 var(--ui-button-padding-x);
+    border-radius: var(--ui-button-radius);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    white-space: nowrap;
+    vertical-align: middle;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+  }
+
+  :is(.ay-btn.ay-btn-primary, .ant-btn.ant-btn-primary)[class]:not(.ant-btn-dangerous, .ant-btn-background-ghost, .ay-btn-danger, .danger, :disabled) {
+    color: #fff;
+    background: var(--ui-primary-gradient);
+    border: 0;
+    box-shadow: var(--ui-button-primary-shadow);
+    text-shadow: none;
+
+    &:hover:not(:disabled) { color: #fff; background: var(--ui-primary-gradient); box-shadow: var(--ui-button-primary-shadow); filter: brightness(.96); }
+    &:active:not(:disabled) { filter: brightness(.92); }
+    &:focus-visible:not(:disabled) { outline: 0; box-shadow: var(--ui-button-primary-shadow), 0 0 0 3px var(--ui-accent-tint); }
+  }
+
+  :is(.ay-btn.ay-btn-primary, .ant-btn.ant-btn-primary)[class]:disabled {
+    color: var(--ui-muted);
+    background: var(--ui-line);
+    border-color: transparent;
+    box-shadow: none;
+    filter: none;
+    opacity: 1;
+    cursor: not-allowed;
+  }
+}
+
+// 横向工具栏按控件整体居中，避免操作区继承独立区块的顶部间距。
+.ay-scope.figma-console-scope .console-v02 {
+  :is(.table-toolbar, .filters, .ay-actions, .ay-panel-head, .panel-heading,
+    .budget-heading, .doc-canvas-toolbar, .doc-tree-toolbar, .doc-tree-filters,
+    .doc-overview-toolbar, .doc-panel-heading, .doc-stat-controls,
+    .doc-canvas-actions, .doc-tree-view-actions, .ay-page-header-actions) {
+    align-items: center;
+  }
+
+  :is(.table-toolbar, .ay-panel-head, .panel-heading, .budget-heading,
+    .doc-canvas-toolbar, .doc-tree-toolbar, .doc-panel-heading) > .ay-actions {
+    margin-block: 0;
+  }
+}
+
+body:has(.figma-console-scope) :is(.ant-table-tbody, .ay-table, .gateway-dialog-table)
+  :is(.ant-btn-link, button.ay-link, a.ay-link) {
+  font-weight: 400;
+}

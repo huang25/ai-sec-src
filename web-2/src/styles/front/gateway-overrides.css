@@ -1,0 +1,56 @@
+/* Web-2 gateway adapters. Ant Design portals live outside .ay-scope. */
+.ant-modal-mask:has(+ .gateway-dialog) { background: #15264255; }
+.gateway-dialog.ant-modal-wrap { display: flex; align-items: center; padding: 24px; }
+.gateway-dialog .ant-modal { top: 0; max-width: 100%; margin: auto; padding-bottom: 0; font: 14px/1.65 "PingFang SC", "Microsoft YaHei", Arial, sans-serif; }
+.gateway-dialog .ant-modal-content { display: flex; flex-direction: column; max-height: calc(100dvh - 48px); padding: 0; overflow: hidden; border: 8px solid #ffffff9c; border-radius: 24px; background: #fff; background-clip: padding-box; box-shadow: 0 24px 80px #324e852d; }
+.gateway-dialog .ant-modal-header { flex-shrink: 0; margin: 0; padding: 22px 24px; border-bottom: 1px solid #e4ebf6; background: #fff; }
+.gateway-dialog .ant-modal-title { padding-right: 26px; color: #191c21; font-size: 22px; font-weight: 600; line-height: 1.5; }
+.gateway-dialog .ant-modal-close { top: 21px; right: 22px; color: #65748b; }
+.gateway-dialog .ant-modal-body { min-height: 0; overflow-y: auto; padding: 24px; color: #526583; overscroll-behavior: contain; }
+.gateway-dialog .ant-modal-footer { flex-shrink: 0; margin: 0; padding: 17px 24px; border-top: 1px solid #e4ebf6; background: #fbfdff; }
+.gateway-dialog .ant-modal-footer .ant-btn { min-width: 82px; }
+.gateway-dialog .ant-btn { height: 40px; padding-inline: 18px; border-color: #dce5f2; border-radius: 8px; color: #40536d; box-shadow: none; }
+.gateway-dialog .ant-btn-primary { border: 0; background: linear-gradient(110deg, #6b5cff, #326cff 55%, #2197ff); color: #fff; }
+.gateway-dialog .ant-btn-dangerous { color: #b23b3b; }
+.gateway-dialog .ant-btn-primary.ant-btn-dangerous { background: #b23b3b; color: #fff; }
+.gateway-dialog .ant-btn-link { height: auto; min-width: 0; padding: 0; border: 0; color: #1366ec; }
+.gateway-dialog .ant-input, .gateway-dialog .ant-input-number, .gateway-dialog .ant-select-selector, .gateway-dialog .ant-picker { border-color: #dce5f2; border-radius: 8px; }
+.gateway-dialog .ant-input:not(textarea), .gateway-dialog .ant-input-number-input, .gateway-dialog .ant-picker { min-height: 40px; }
+.gateway-dialog .ant-select-single { height: 42px; }
+.gateway-dialog .ant-select-multiple .ant-select-selector { min-height: 42px; }
+.gateway-dialog .ant-form-item-label > label { color: #526583; font-size: 14px; }
+.gateway-dialog .ant-form-item-extra { margin-top: 6px; color: #626975; font-size: 12px; }
+.gateway-dialog .ant-form-inline { flex-wrap: wrap; gap: 12px 0; }
+.gateway-dialog .ant-descriptions-item-content, .gateway-dialog code, .gateway-dialog pre { overflow-wrap: anywhere; word-break: break-word; }
+.gateway-dialog pre { white-space: pre-wrap; }
+.gateway-dialog .gateway-check-option { display: flex; align-items: center; gap: 11px; padding: 13px 14px; margin: 8px 0; border: 1px solid #e1e9f7; border-radius: 9px; cursor: pointer; }
+.gateway-dialog .gateway-check-option input { flex-shrink: 0; width: 15px; height: 15px; accent-color: #1366ec; }
+.gateway-dialog .gateway-check-option small { display: block; margin-top: 3px; color: #626975; font-size: 12px; }
+.gateway-dialog .gateway-dialog-table-scroll { overflow-x: auto; }
+.gateway-dialog .gateway-dialog-table { width: 100%; min-width: 520px; border-collapse: collapse; text-align: left; }
+.gateway-dialog .gateway-dialog-table th { padding: 17px 15px; border-block: 1px solid #e4ebf6; background: #f7faff; color: #65748b; font-size: 12px; font-weight: 400; }
+.gateway-dialog .gateway-dialog-table td { padding: 17px 15px; border-bottom: 1px solid #e8edf6; color: #40536d; font-size: 14px; overflow-wrap: anywhere; }
+.gateway-dialog .gateway-dialog-pager { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 18px; font-size: 12px; }
+.gateway-dialog .gateway-quota-fields { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: 20px; margin: 18px 0; }
+.gateway-dialog .gateway-quota-direction { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.gateway-dialog .gateway-quota-direction legend { float: none; width: auto; margin-bottom: 10px; color: inherit; font-size: 13px; }
+.gateway-dialog .gateway-quota-direction label { display: flex; align-items: center; gap: 6px; padding: 9px 10px; border: 1px solid #dce5f2; border-radius: 6px; cursor: pointer; font-size: 13px; white-space: nowrap; }
+.gateway-dialog .gateway-quota-direction label.selected { border-color: #1366ec; color: #1366ec; background: #f1f6ff; }
+.gateway-dialog .gateway-quota-direction input { width: 14px; height: 14px; margin: 0; accent-color: #1366ec; }
+.gateway-dialog .gateway-quota-amount { display: flex; align-items: center; margin-top: 10px; border: 1px solid #dce5f2; border-radius: 6px; overflow: hidden; }
+.gateway-dialog .gateway-quota-amount:focus-within { outline: 2px solid #1366ec; outline-offset: 2px; }
+.gateway-dialog .gateway-quota-amount > span { display: grid; align-self: stretch; place-items: center; width: 38px; flex-shrink: 0; border-right: 1px solid #dce5f2; background: #f7f9fc; font-size: 20px; }
+.gateway-dialog .gateway-quota-amount input { width: 100%; min-width: 0; height: 42px; padding: 9px 12px; border: 0; outline: 0; background: white; color: #40536d; }
+.gateway-dialog .gateway-quota-summary { margin: 0 0 18px; padding: 13px 15px; border: 1px solid #dce7f7; border-radius: 10px; background: #f0f5ff; color: #657b9d; font-size: 12px; line-height: 1.9; }
+.gateway-dialog .gateway-quota-note { margin: 12px 0 0; color: #626975; font-size: 12px; }
+.gateway-dialog .ant-table-thead > tr > th { padding: 17px 15px; border-color: #e4ebf6; background: #f7faff; color: #65748b; font-size: 12px; font-weight: 400; }
+.gateway-dialog .ant-table-tbody > tr > td { padding: 17px 15px; border-color: #e8edf6; color: #40536d; font-size: 14px; }
+@media (max-width: 600px) {
+  .gateway-dialog .gateway-quota-fields { grid-template-columns: 1fr; gap: 14px; }
+  .gateway-dialog.ant-modal-wrap { padding: 12px; }
+  .gateway-dialog .ant-modal-content { max-height: calc(100dvh - 24px); }
+  .gateway-dialog .ant-modal-header { padding: 19px 20px; }
+  .gateway-dialog .ant-modal-title { font-size: 19px; }
+  .gateway-dialog .ant-modal-body { padding: 20px; }
+  .gateway-dialog .ant-modal-footer { padding: 14px 20px; }
+}

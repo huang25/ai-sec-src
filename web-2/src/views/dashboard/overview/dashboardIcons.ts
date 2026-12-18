@@ -1,0 +1,25 @@
+import { cmsIcons } from '@/assets/icons/cms-dashboard';
+
+export const dashboardIcons = {
+  account: cmsIcons.statistics,
+  statistics: cmsIcons.statistics,
+  calls: cmsIcons.logs,
+  quota: cmsIcons.statistics,
+  tokens: cmsIcons.fields,
+  success: cmsIcons.workflow,
+  rpm: cmsIcons.queue,
+  tpm: cmsIcons.statistics,
+  input: cmsIcons.download,
+  output: cmsIcons.replace,
+  unclassified: cmsIcons.content,
+  trend: cmsIcons.statistics,
+  distribution: cmsIcons.categories,
+  ranking: cmsIcons.logs,
+  performance: cmsIcons.statistics,
+  latency: cmsIcons.queue,
+  failures: cmsIcons.warning,
+  models: cmsIcons.content,
+  keys: cmsIcons.access,
+  organization: cmsIcons.users,
+  personal: cmsIcons.roles,
+} as const;

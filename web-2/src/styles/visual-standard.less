@@ -1,0 +1,70 @@
+// 用户提供的颜色规范.png：全局页面、组件与 body 弹层使用同一文字层级。
+.ay-scope,
+.ay-scope.figma-console-scope,
+.ay-scope.workflow-surface {
+  --ay-text: var(--ui-text);
+  --ay-muted: var(--ui-muted);
+  --ay-action: var(--ui-accent);
+  --text: var(--ui-text);
+  --muted: var(--ui-muted);
+  --blue: var(--ui-accent);
+  --green: var(--ui-success);
+  --focus: var(--ui-accent);
+  font-size: var(--ui-font-body);
+  color: var(--ui-text);
+}
+
+.ay-scope.figma-console-scope .console-v02 {
+  font-size: var(--ui-font-body);
+  .ay-console-title { font-size: var(--ui-font-page); line-height: 40px; color: var(--ui-text); }
+  .ay-console-heading .ay-page-description { font-size: var(--ui-font-body); line-height: 22px; color: var(--ui-muted); }
+  .sidebar .console-nav-primary, .sidebar .console-nav-child { font-size: var(--ui-font-primary); line-height: 24px; }
+  .console-section-tabs > a, .ay-tabs > button { font-size: var(--ui-font-primary); line-height: 24px; }
+  :is(.ay-panel-head, .ay-panel-header) h2 { font-size: var(--ui-font-section); line-height: 28px; }
+  .ay-table :is(th, td) { font-size: var(--ui-font-body); line-height: 22px; }
+  .ay-table th { color: var(--ui-secondary); }
+  .ay-table td { color: var(--ui-text); }
+  .ay-table :is(.muted, small, .cell-sub, .pi-cell-sub) { color: var(--ui-muted); font-size: var(--ui-font-small); line-height: 20px; }
+  .ay-stat-label { color: var(--ui-secondary); font-size: var(--ui-font-body); line-height: 22px; }
+  .ay-stat strong { font-size: var(--ui-font-page); line-height: 36px; color: var(--ui-text); }
+  .ay-stat :is(small, .ay-stat-foot) { font-size: var(--ui-font-small); line-height: 20px; color: var(--ui-muted); }
+  .statistics-title { font-size: var(--ui-font-section); line-height: 28px; }
+  .statistics-title > img, .statistics-title > .icon { width: 18px; height: 18px; }
+  .ay-link, .ay-btn, .date-presets button { font-size: var(--ui-font-body); }
+  :is(.search-input, .doc-canvas-search) input, .filters select { font-size: var(--ui-font-body); }
+  :is(input, textarea)::placeholder { color: var(--ui-placeholder); opacity: 1; }
+  :is(.table-footer, .overview-chart-meta, .overview-panel-summary, .overview-meta) { font-size: var(--ui-font-caption); color: var(--ui-muted); }
+  .ay-chart text { font-size: var(--ui-font-small); fill: var(--ui-muted); }
+  .ay-chart text.overview-tooltip { fill: #fff; }
+}
+
+.console-data-table {
+  .console-table-toolbar .title { font-size: var(--ui-font-section); line-height: 28px; color: var(--ui-text); }
+  .ant-table :is(th, td) { font-size: var(--ui-font-body); line-height: 22px; }
+  form.console-system-filters .ant-form-item-label > label { font-size: var(--ui-font-caption); color: var(--ui-secondary); }
+}
+
+body:has(.figma-console-scope) {
+  --semi-font-size-regular: 14px;
+  --semi-font-size-small: 12px;
+  --semi-font-size-header-1: 32px;
+  --semi-font-size-header-2: 28px;
+  --semi-font-size-header-3: 18px;
+  --semi-color-text-0: var(--ui-text);
+  --semi-color-text-1: var(--ui-secondary);
+  --semi-color-text-2: var(--ui-muted);
+  --semi-color-text-3: var(--ui-placeholder);
+  :is(.ant-modal-body, .ant-drawer-body, .semi-select, .semi-input, .semi-datepicker, .semi-select-option, .ant-select-item, .ant-dropdown-menu-item) { font-size: var(--ui-font-body); }
+  :is(.ant-input, .ant-picker-input > input, .ant-input-number-input, .ant-select-selection-item, .ant-select-selection-placeholder, .console-control.semi-input-wrapper) { font-size: var(--ui-font-body); }
+  :is(.ant-input, .semi-input, textarea)::placeholder { color: var(--ui-placeholder); opacity: 1; }
+  .ant-modal-wrap :is(.console-dialog-description, .ant-form-item-extra) { font-size: var(--ui-font-caption); color: var(--ui-muted); }
+  :is(.ant-tooltip-inner, .semi-tooltip-content, .console-help-tooltip) { font-size: var(--ui-font-small); line-height: 20px; }
+}
+
+// 控件内部文字与宿主保持一致，避免旧弹窗的高优先级字号覆盖主题。
+body:has(.figma-console-scope) {
+  .ant-modal-wrap :is(.ant-input, .ant-input-number-input, .ant-select-selection-item, .ant-select-selection-placeholder, .ant-picker-input > input),
+  .modal-backdrop.ay-page.console-v02 > .modal :is(input:not([type='checkbox'], [type='radio']), textarea, select),
+  .console-control.semi-input-wrapper .semi-input { font-size: var(--ui-font-body); }
+  .console-control.semi-input-wrapper .semi-input::placeholder { color: var(--ui-placeholder); }
+}

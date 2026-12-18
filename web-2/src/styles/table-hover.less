@@ -1,0 +1,9 @@
+// 逐格着色，让固定列、复选框列和普通列形成完整的悬停行。
+body:has(.figma-console-scope) {
+  :is(table.ay-table, table.gateway-dialog-table) > tbody > tr:hover,
+  :is(table.ay-table, table.gateway-dialog-table) > tbody > tr:hover > :is(td, th),
+  .ant-table-tbody > tr.ant-table-row:hover > td,
+  .ant-table-tbody > tr > td.ant-table-cell-row-hover {
+    background: var(--ui-table-hover) !important;
+  }
+}

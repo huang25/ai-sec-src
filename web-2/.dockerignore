@@ -1,0 +1,32 @@
+# 依赖与构建产物（镜像内重新安装/构建）
+node_modules
+dist
+packages/*/dist
+packages/*/node_modules
+.git
+.github
+.nx
+
+# 日志
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 测试与编辑器
+tests/**/coverage/
+coverage
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+.DS_Store
+
+# 文档与杂项（构建不需要）
+docs
+*.md
+.gitmodules
+docker-compose.yml
+CHANGELOG.md

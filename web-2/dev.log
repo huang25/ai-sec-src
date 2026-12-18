@@ -1,0 +1,170 @@
+[WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.overrides", "pnpm.peerDependencyRules". See https://pnpm.io/settings for the new home of each setting.
+
+> vue3-antdv-admin@2.0.0 dev D:\Awork\code\ai-sec\web-2
+> vite dev
+
+[2m16:33:32[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+Failed to resolve dependency: [36mdocx-preview[39m, present in client 'optimizeDeps.include'
+Failed to resolve dependency: [36mpptx-preview[39m, present in client 'optimizeDeps.include'
+Port 8089 is in use, trying another one...
+Port 8090 is in use, trying another one...
+
+  [32m[1mVITE[22m v6.3.5[39m  [2mready in [0m[1m11254[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m8091[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.1.113:[1m8091[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.174.1:[1m8091[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.86.1:[1m8091[22m/[39m
+  ➜  Vue DevTools: Open http://localhost:8091/__devtools__/ as a separate window
+  ➜  Vue DevTools: Press Alt(⌥)+Shift(⇧)+D in App to toggle the Vue DevTools
+  [32m➜[39m  [1mUnoCSS Inspector[22m: [36mhttp:/localhost:[1m8091[22m/__unocss/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+Browserslist: browsers data (caniuse-lite) is 23 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Error: The following dependencies are imported but could not be resolved:
+
+  [36mdocx-preview[39m [37m[2m(imported by D:/Awork/code/ai-sec/web-2/src/views/netdisk/components/file-preview-modal.vue?id=0)[22m[39m
+  [36mpptx-preview[39m [37m[2m(imported by D:/Awork/code/ai-sec/web-2/src/views/netdisk/components/file-preview-modal.vue?id=0)[22m[39m
+
+Are they installed?
+    at file:///D:/Awork/code/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:14849:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///D:/Awork/code/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:46985:28
+[2m16:58:37[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/api/backend/api/piWorkflow.ts[22m
+[2m16:58:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/api/backend/api/piWorkflow.ts[22m
+[2m17:01:51[22m [36m[1m[vite][22m[39m [32mvite.config.ts changed, restarting server...[39m
+[2m17:01:51[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+Failed to resolve dependency: [36mdocx-preview[39m, present in client 'optimizeDeps.include'
+Failed to resolve dependency: [36mpptx-preview[39m, present in client 'optimizeDeps.include'
+[2m17:01:51[22m [36m[1m[vite][22m[39m server restarted.
+Error: The following dependencies are imported but could not be resolved:
+
+  [36mdocx-preview[39m [37m[2m(imported by D:/Awork/code/ai-sec/web-2/src/views/netdisk/components/file-preview-modal.vue?id=0)[22m[39m
+  [36mpptx-preview[39m [37m[2m(imported by D:/Awork/code/ai-sec/web-2/src/views/netdisk/components/file-preview-modal.vue?id=0)[22m[39m
+
+Are they installed?
+    at file:///D:/Awork/code/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:14849:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///D:/Awork/code/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:46985:28
+[2m08:42:37[22m [36m[1m[vite][22m[39m [32mvite.config.ts changed, restarting server...[39m
+[2m08:42:37[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/api/backend/api/piWorkflow.ts[22m
+[2m08:42:37[22m [36m[1m[vite][22m[39m [32mvite.config.ts changed, restarting server...[39m
+[2m08:42:37[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/api/backend/api/piWorkflow.ts[22m
+[2m08:42:38[22m [36m[1m[vite][22m[39m server restarted.
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m8091[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.1.115:[1m8091[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.174.1:[1m8091[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.86.1:[1m8091[22m/[39m
+  ➜  Vue DevTools: Open http://localhost:8091/__devtools__/ as a separate window
+  ➜  Vue DevTools: Press Alt(⌥)+Shift(⇧)+D in App to toggle the Vue DevTools
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m8091[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.1.115:[1m8091[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.174.1:[1m8091[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.86.1:[1m8091[22m/[39m
+  ➜  Vue DevTools: Open http://localhost:8091/__devtools__/ as a separate window
+  ➜  Vue DevTools: Press Alt(⌥)+Shift(⇧)+D in App to toggle the Vue DevTools
+[2m08:42:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/api/backend/api/piWorkflow.ts[22m
+[2m08:42:42[22m [36m[1m[vite][22m[39m [32mvite.config.ts changed, restarting server...[39m
+[2m08:42:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/api/backend/api/piWorkflow.ts[22m
+Failed to resolve dependency: [36mdocx-preview[39m, present in client 'optimizeDeps.include'
+Failed to resolve dependency: [36mpptx-preview[39m, present in client 'optimizeDeps.include'
+[2m08:42:43[22m [36m[1m[vite][22m[39m server restarted.
+Error: The following dependencies are imported but could not be resolved:
+
+  [36mdocx-preview[39m [37m[2m(imported by D:/Awork/code/ai-sec/web-2/src/views/netdisk/components/file-preview-modal.vue?id=0)[22m[39m
+  [36mpptx-preview[39m [37m[2m(imported by D:/Awork/code/ai-sec/web-2/src/views/netdisk/components/file-preview-modal.vue?id=0)[22m[39m
+
+Are they installed?
+    at file:///D:/Awork/code/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:14849:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///D:/Awork/code/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:46985:28
+[2m08:43:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/api/backend/api/piWorkflow.ts[22m
+[2m08:43:00[22m [36m[1m[vite][22m[39m [32mvite.config.ts changed, restarting server...[39m
+X [ERROR] The build was canceled
+
+Failed to resolve dependency: [36mdocx-preview[39m, present in client 'optimizeDeps.include'
+Failed to resolve dependency: [36mpptx-preview[39m, present in client 'optimizeDeps.include'
+[2m08:43:01[22m [36m[1m[vite][22m[39m server restarted.
+Error: The following dependencies are imported but could not be resolved:
+
+  [36mdocx-preview[39m [37m[2m(imported by D:/Awork/code/ai-sec/web-2/src/views/netdisk/components/file-preview-modal.vue?id=0)[22m[39m
+  [36mpptx-preview[39m [37m[2m(imported by D:/Awork/code/ai-sec/web-2/src/views/netdisk/components/file-preview-modal.vue?id=0)[22m[39m
+
+Are they installed?
+    at file:///D:/Awork/code/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:14849:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///D:/Awork/code/ai-sec/web-2/node_modules/.pnpm/vite@6.3.5_@types+node@22.1_74ba0320cc0b282bba099a54f5c33bd2/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:46985:28
+[2m08:43:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/api/backend/api/piWorkflow.ts[22m
+[2m08:43:12[22m [36m[1m[vite][22m[39m [32mvite.config.ts changed, restarting server...[39m
+X [ERROR] The build was canceled
+
+Failed to resolve dependency: [36mdocx-preview[39m, present in client 'optimizeDeps.include'
+Failed to resolve dependency: [36mpptx-preview[39m, present in client 'optimizeDeps.include'
+[2m08:43:14[22m [36m[1m[vite][22m[39m server restarted.
+[2m08:43:16[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+D:/Awork/code/ai-sec/web-2/src/api/backend/api/piWorkflow.ts:123:0: ERROR: Unexpected "<<"
+  Plugin: [35mvite:esbuild[39m
+  File: [36mD:/Awork/code/ai-sec/web-2/src/api/backend/api/piWorkflow.ts[39m:123:0
+[33m  
+  [33mUnexpected "<<"[33m
+  121|  }
+  122|  export function createPiWorkflowApi(send = request, getToken = () => useUserStore().token, fetcher: typeof fetch = (input, init) => fetch(input, init), baseUrl?: string) {
+  123|  <<<<<<< Updated upstream
+     |  ^
+  124|    // baseUrl 惰性求值：模块顶层 createPiWorkflowApi() 与 utils/request ← user store ← api 聚合存在循环依赖，
+  125|    // 默认参数立即读取 baseApiUrl 会命中 TDZ（ Cannot access 'baseApiUrl' before initialization），
+  [39m
+[2m08:43:16[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+D:/Awork/code/ai-sec/web-2/src/api/backend/api/piWorkflow.ts:123:0: ERROR: Unexpected "<<"
+  Plugin: [35mvite:esbuild[39m
+  File: [36mD:/Awork/code/ai-sec/web-2/src/api/backend/api/piWorkflow.ts[39m:123:0
+[33m  
+  [33mUnexpected "<<"[33m
+  121|  }
+  122|  export function createPiWorkflowApi(send = request, getToken = () => useUserStore().token, fetcher: typeof fetch = (input, init) => fetch(input, init), baseUrl?: string) {
+  123|  <<<<<<< Updated upstream
+     |  ^
+  124|    // baseUrl 惰性求值：模块顶层 createPiWorkflowApi() 与 utils/request ← user store ← api 聚合存在循环依赖，
+  125|    // 默认参数立即读取 baseApiUrl 会命中 TDZ（ Cannot access 'baseApiUrl' before initialization），
+  [39m
+[2m08:43:16[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+D:/Awork/code/ai-sec/web-2/src/api/backend/api/piWorkflow.ts:123:0: ERROR: Unexpected "<<"
+  Plugin: [35mvite:esbuild[39m
+  File: [36mD:/Awork/code/ai-sec/web-2/src/api/backend/api/piWorkflow.ts[39m:123:0
+[33m  
+  [33mUnexpected "<<"[33m
+  121|  }
+  122|  export function createPiWorkflowApi(send = request, getToken = () => useUserStore().token, fetcher: typeof fetch = (input, init) => fetch(input, init), baseUrl?: string) {
+  123|  <<<<<<< Updated upstream
+     |  ^
+  124|    // baseUrl 惰性求值：模块顶层 createPiWorkflowApi() 与 utils/request ← user store ← api 聚合存在循环依赖，
+  125|    // 默认参数立即读取 baseApiUrl 会命中 TDZ（ Cannot access 'baseApiUrl' before initialization），
+  [39m
+Error: [31m  Failed to scan for dependencies from entries:
+  D:/Awork/code/ai-sec/web-2/index.html
+
+  [39m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mUnexpected "<<"[0m
+
+    src/api/backend/api/piWorkflow.ts:123:0:
+[37m      123 │ [32m<<[37m<<<<< Updated upstream
+          ╵ [32m~~[0m
+
+
+    at failureErrorWithLog (D:\Awork\code\ai-sec\web-2\node_modules\.pnpm\esbuild@0.25.4\node_modules\esbuild\lib\main.js:1463:15)
+    at D:\Awork\code\ai-sec\web-2\node_modules\.pnpm\esbuild@0.25.4\node_modules\esbuild\lib\main.js:924:25
+    at runOnEndCallbacks (D:\Awork\code\ai-sec\web-2\node_modules\.pnpm\esbuild@0.25.4\node_modules\esbuild\lib\main.js:1303:45)
+    at buildResponseToResult (D:\Awork\code\ai-sec\web-2\node_modules\.pnpm\esbuild@0.25.4\node_modules\esbuild\lib\main.js:922:7)
+    at D:\Awork\code\ai-sec\web-2\node_modules\.pnpm\esbuild@0.25.4\node_modules\esbuild\lib\main.js:934:9
+    at new Promise (<anonymous>)
+    at requestCallbacks.on-end (D:\Awork\code\ai-sec\web-2\node_modules\.pnpm\esbuild@0.25.4\node_modules\esbuild\lib\main.js:933:54)
+    at handleRequest (D:\Awork\code\ai-sec\web-2\node_modules\.pnpm\esbuild@0.25.4\node_modules\esbuild\lib\main.js:626:17)
+    at handleIncomingPacket (D:\Awork\code\ai-sec\web-2\node_modules\.pnpm\esbuild@0.25.4\node_modules\esbuild\lib\main.js:651:7)
+    at Socket.readFromStdout (D:\Awork\code\ai-sec\web-2\node_modules\.pnpm\esbuild@0.25.4\node_modules\esbuild\lib\main.js:579:7)
+    at Socket.emit (node:events:518:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)

@@ -1,0 +1,152 @@
+/* 基础数据表：接口版新增控件样式（与 business-reference-data.css 同一命名空间） */
+.ds-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #f4f8ff;
+  border: 1px solid #d6e3fb;
+  color: #35507a;
+  font-size: 13px;
+}
+.ds-preview-meta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #35507a;
+}
+.ds-preview-meta p {
+  margin: 0;
+}
+.ds-preview-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+/* 导入弹窗：识别到的列可点一下取消、再点恢复 */
+.ds-tag-toggle {
+  cursor: pointer;
+  font-family: inherit;
+}
+.ds-tag-toggle:hover:not(:disabled) {
+  border-color: var(--ay-action, #1366ec);
+  color: var(--ay-action, #1366ec);
+}
+.ds-tag-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.ds-tag-off {
+  background: #f1f4f9;
+  color: var(--ay-muted, #7a8ca6);
+  text-decoration: line-through;
+}
+.ds-diff-section h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.ds-diff-section .muted {
+  font-size: 12px;
+  line-height: 1.9;
+}
+.ds-diff-grid {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  gap: 6px 18px;
+  justify-content: start;
+  font-size: 13px;
+}
+.ds-diff-grid b {
+  font-weight: 600;
+}
+.ds-diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.ds-diff-table th,
+.ds-diff-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e4ebf6;
+  overflow-wrap: anywhere;
+}
+.ds-diff-table th {
+  color: #65748b;
+  font-weight: 600;
+  background: #f7faff;
+}
+/* 追加预览：与现有数据重复的行 */
+.ds-conflict-list {
+  margin: 0 0 4px;
+  padding-left: 18px;
+  max-height: 160px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #35507a;
+}
+.ds-conflict-list li {
+  overflow-wrap: anywhere;
+}
+.ds-conflict-list li::marker {
+  color: var(--ds-danger, #c44036);
+}
+.ds-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 4px 0;
+}
+.ds-radio input {
+  accent-color: var(--ay-action, #1366ec);
+}
+.ds-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.ds-suggest-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px dashed #c8d6ef;
+  border-radius: 5px;
+  background: #fff;
+  color: #4a6285;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ds-suggest-item:hover {
+  border-color: var(--ay-action, #1366ec);
+  color: var(--ay-action, #1366ec);
+}
+.ds-suggest-item.used {
+  opacity: 0.55;
+  cursor: default;
+}
+.ds-key-flag {
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--ui-accent-tint, #e6e7fc);
+  color: var(--ui-accent, #4a53f8);
+  font-size: 10px;
+  line-height: 16px;
+}
+.ds-row-disabled td input:not([type='checkbox']) {
+  color: #98a2b3;
+  text-decoration: line-through;
+}
+.ds-row-disabled td {
+  background: #fafbfd;
+}

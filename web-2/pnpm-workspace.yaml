@@ -1,0 +1,7 @@
+packages:
+  - 'packages/*'
+
+# @vue-office/docx 依赖 postinstall 脚本生成 lib/index.js 入口（vue2/vue3 切换），
+# 必须允许其构建脚本运行，否则 import 会找不到入口。
+onlyBuiltDependencies:
+  - '@vue-office/docx'

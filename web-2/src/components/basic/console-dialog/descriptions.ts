@@ -1,0 +1,40 @@
+/** 弹窗的简短目的说明；具体字段规则放在字段旁的帮助提示中。 */
+export function dialogDescription(title: unknown): string {
+  const text = typeof title === 'string' ? title : '';
+  if (/渠道配置/.test(text)) return '配置上游模型服务，保存后同步可用模型。';
+  if (/深度测试/.test(text)) return '验证渠道中各模型的连接与调用能力。';
+  if (/测试历史/.test(text)) return '查看渠道连接测试的结果和执行记录。';
+  if (/渠道状态/.test(text)) return '确认渠道的启用状态及影响范围。';
+  if (/删除渠道/.test(text)) return '确认渠道及关联模型的处理范围后再删除。';
+  if (/定价|单价/.test(text)) return '设置模型输入与输出的计费单价。';
+  if (/接入配置|模型接入/.test(text)) return '查看模型接入地址与调用示例。';
+  if (/新建AI课程|新建 AI 课程/.test(text)) return '上传教学资料并填写课程信息，提交后进入测评流程。';
+  if (/规则/.test(text)) return '管理课程测评规则及评分要求。';
+  if (/教学信息|课程信息/.test(text)) return '查看或完善本次课程测评的教学信息。';
+  if (/运行详情/.test(text)) return '查看工作流的执行状态、会话与工具调用记录。';
+  if (/工作流定义/.test(text)) return '查看当前版本的流程配置与资源引用。';
+  if (/发布/.test(text)) return '确认工作流配置并发布新的版本。';
+  if (/上传/.test(text)) return '选择目标位置与文件，确认后开始上传。';
+  if (/文件夹/.test(text)) return '填写文件夹名称并选择保存位置。';
+  if (/授权|权限/.test(text)) return '设置对象可访问的资源及操作权限。';
+  if (/角色/.test(text)) return '设置角色基本信息与菜单访问权限。';
+  if (/用户/.test(text)) return '设置用户信息、所属组织及角色。';
+  if (/部门/.test(text)) return '设置部门名称、层级与负责人。';
+  if (/菜单/.test(text)) return '设置菜单路由、展示方式与权限标识。';
+  if (/字典/.test(text)) return '维护字典分类、选项及显示顺序。';
+  if (/参数/.test(text)) return '维护平台参数名称、键值与说明。';
+  if (/额度/.test(text)) return '查看或调整使用额度及相关记录。';
+  if (/密钥创建成功|密钥已生成|完整密钥/.test(text)) return '保存本次生成的完整密钥，便于后续接入使用。';
+  if (/技能/.test(text)) return '配置技能信息与运行所需的资源。';
+  if (/MCP/.test(text)) return '配置 MCP 服务连接与工具访问参数。';
+  if (/外部系统/.test(text)) return '配置外部系统的连接信息与可用资源。';
+  if (/密钥|API Key/.test(text)) return '管理模型调用凭据及使用限制。';
+  if (/会话轨迹/.test(text)) return '按会话查看请求轮次与模型响应。';
+  if (/调用详情|日志|记录/.test(text)) return '查看本次操作或调用的详细记录。';
+  if (/审核/.test(text)) return '查看文件信息并确认审核结果。';
+  if (/设置/.test(text)) return '调整平台外观与页面显示偏好。';
+  if (/搜索/.test(text)) return '输入关键词查找需要的页面或资源。';
+  if (/预览|详情/.test(text)) return '查看所选内容及其详细信息。';
+  if (/新增|新建|编辑|修改|配置/.test(text)) return '填写并确认相关信息，完成后保存。';
+  return '查看并确认相关信息后继续操作。';
+}

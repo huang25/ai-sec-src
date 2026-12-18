@@ -1,0 +1,36 @@
+/* D26 target components: reference repository gateway pages + approved Aliyun runtime. No new tokens. */
+.console-v02 .gw-channel-table{min-width:1280px}.console-v02 .gw-catalog-table{min-width:1120px}.console-v02 .gw-my-models{min-width:860px}
+.console-v02 .gw-channel-table th,.console-v02 .gw-channel-table td,.console-v02 .gw-catalog-table th,.console-v02 .gw-catalog-table td{padding:15px 12px;font-size:13px}
+.console-v02 .gw-channel-table th:last-child,.console-v02 .gw-channel-table td:last-child,.console-v02 .gw-catalog-table th:last-child,.console-v02 .gw-catalog-table td:last-child{position:sticky;right:0;background:white;z-index:2;box-shadow:-8px 0 10px -12px #6b81a4;min-width:205px}
+.console-v02 .gw-catalog-table th:last-child,.console-v02 .gw-catalog-table td:last-child{min-width:100px}
+.console-v02 .gw-channel-table th:last-child,.console-v02 .gw-catalog-table th:last-child{background:#f7f9fd}
+.console-v02 .gw-wrap{white-space:normal!important;overflow-wrap:anywhere;max-width:240px;min-width:130px}
+.console-v02 .gw-channel-table .review-row-actions{max-width:205px;gap:8px 12px}.console-v02 .gw-channel-table .ay-link,.console-v02 .gw-catalog-table .ay-link{font-size:12px}
+.console-v02 .gateway-channel-form .ay-actions{font-size:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.console-v02 .gw-mappings{display:grid;gap:10px;margin:10px 0 12px}.console-v02 .gw-mappings>div{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 32px;align-items:center;gap:10px}
+.console-v02 .gw-mappings input{min-width:0;margin:0!important}.console-v02 .gw-mappings .icon{width:18px;color:var(--ay-muted)}.console-v02 .gw-mappings>.ay-btn{justify-self:start}
+.console-v02 .gw-probe-options{display:flex;gap:8px 16px;flex-wrap:wrap;margin:14px 0}.console-v02 .gw-probe-options>label{display:flex!important;align-items:center;gap:6px;font-size:12px!important;margin:0!important}.console-v02 .gw-probe-options input{width:auto!important;margin:0!important}
+.console-v02 .gateway-audit-table{min-width:950px}.console-v02 .gateway-audit-table th:last-child,.console-v02 .gateway-audit-table td:last-child{position:sticky;right:0;background:white}.console-v02 .gateway-audit-table th:last-child{background:#f7f9fd}
+@media(max-width:700px){.console-v02 .gw-mappings>div{gap:6px;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 30px}.console-v02 .gw-mappings input{font-size:12px}}
+
+/* Keep channel status and model prices visible before the fixed action column. */
+.console-v02 .gw-channel-table{min-width:1030px;table-layout:fixed;width:100%}.console-v02 .gw-catalog-table{min-width:1000px;table-layout:fixed;width:100%}
+.console-v02 .gw-channel-table th,.console-v02 .gw-channel-table td,.console-v02 .gw-catalog-table th,.console-v02 .gw-catalog-table td{padding:15px 9px;white-space:normal;overflow-wrap:anywhere}
+.console-v02 .gw-channel-table .gw-id,.console-v02 .gw-catalog-table .gw-id{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.console-v02 .gw-channel-table th:last-child,.console-v02 .gw-channel-table td:last-child{min-width:0}.console-v02 .gw-channel-table .review-row-actions{max-width:none;gap:8px 10px}
+.console-v02 .gw-catalog-table .gw-wrap,.console-v02 .gw-channel-table .gw-wrap{min-width:0;max-width:none}
+.console-v02 .gateway-session-log-table{min-width:1100px}
+
+/* D37: opt-in employee bulk actions and explicit yuan amount controls. */
+.console-v02 .grant-description{background:none;border:0;padding:0;margin:0 0 20px;color:var(--ay-muted);font-size:13px;line-height:1.9}
+.console-v02 .quota-adjust-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;margin-top:18px}
+.console-v02 .quota-direction{border:0;padding:0;margin:0 0 20px;display:flex;gap:8px;min-width:0}
+.console-v02 .quota-direction legend{font-size:13px;margin-bottom:10px}
+.console-v02 .quota-direction label{display:flex!important;align-items:center;gap:6px;margin:0!important;padding:9px 12px;border:1px solid var(--ay-border);border-radius:6px;font-size:13px!important;cursor:pointer;white-space:nowrap}
+.console-v02 .quota-direction label.selected{border-color:var(--ay-action);color:var(--ay-action);background:#f1f6ff}
+.console-v02 .quota-direction input{width:14px!important;height:14px!important;margin:0!important;min-height:0!important;accent-color:var(--ay-action)}
+.console-v02 .quota-amount-input{display:flex;align-items:center;border:1px solid var(--ay-border);border-radius:6px;margin-top:10px;overflow:hidden;background:white}
+.console-v02 .quota-amount-input:focus-within{outline:2px solid var(--ay-action);outline-offset:2px}
+.console-v02 .quota-fixed-sign{display:flex;align-items:center;justify-content:center;width:38px;align-self:stretch;background:#f7f9fc;font-size:20px;flex-shrink:0;border-right:1px solid var(--ay-border)}
+.console-v02 .quota-amount-input input{margin:0!important;border:0!important;outline:0!important;box-shadow:none!important;min-width:0;width:100%;background:transparent}
+@media(max-width:600px){.console-v02 .quota-adjust-fields{grid-template-columns:1fr;gap:0}}

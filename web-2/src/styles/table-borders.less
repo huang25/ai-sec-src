@@ -1,0 +1,63 @@
+// 外框只由一层容器绘制，避免卡片、滚动容器及表头边框叠加。
+body:has(.figma-console-scope) {
+  .doc-file-list-panel,
+  .ay-panel:has(> .table-scroll:only-child) {
+    border: 0 !important;
+    border-radius: var(--ui-table-radius);
+    box-shadow: none !important;
+  }
+
+  :is(.table-scroll, .ay-table-wrap, .gateway-dialog-table-scroll,
+    .doc-stat-table-scroll, .doc-access-table-wrap, .teach-comparison-table-scroll):has(> table),
+  .ant-table {
+    border: 1px solid var(--ui-line) !important;
+    border-radius: var(--ui-table-radius) !important;
+    box-shadow: none;
+  }
+
+  .ant-table {
+    overflow: hidden;
+  }
+  .ant-table-container {
+    border: 0 !important;
+    border-radius: inherit !important;
+  }
+
+  // 与模型网关一致：仅保留横向行分隔，正文左对齐。
+  .console-data-table .ant-table :is(th, td) {
+    border-inline: 0 !important;
+    text-align: left !important;
+  }
+  .console-data-table .ant-table-thead > tr > th::before {
+    display: none !important;
+  }
+  .console-data-table .ant-table :is(.ant-table-selection-column, .ant-table-row-expand-icon-cell, .ant-table-cell-fix-right) {
+    text-align: center !important;
+  }
+
+  :is(.table-scroll, .ay-table-wrap, .gateway-dialog-table-scroll,
+    .doc-stat-table-scroll, .doc-access-table-wrap, .teach-comparison-table-scroll,
+    .ant-table-header, .ant-table-content, .ant-table-body) > table {
+    border: 0 !important;
+    border-spacing: 0;
+
+    > thead > tr:first-child > th {
+      border-top: 0 !important;
+    }
+    > :is(thead, tbody) > tr > :is(th, td):first-child {
+      border-left: 0 !important;
+    }
+    > :is(thead, tbody) > tr > :is(th, td):last-child {
+      border-right: 0 !important;
+    }
+    > tbody > tr:last-child > td {
+      border-bottom: 0 !important;
+    }
+    > thead > tr:first-child > th:first-child {
+      border-top-left-radius: calc(var(--ui-table-radius) - 1px) !important;
+    }
+    > thead > tr:first-child > th:last-child {
+      border-top-right-radius: calc(var(--ui-table-radius) - 1px) !important;
+    }
+  }
+}

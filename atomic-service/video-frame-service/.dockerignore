@@ -1,0 +1,8 @@
+# 构建上下文排除清单
+output/
+uploads/
+logs/
+__pycache__/
+*.pyc
+.temp/
+.env

@@ -1,0 +1,12 @@
+{
+  "name": "repo-review",
+  "description": "审查平台授权的只读仓库快照并报告安全问题",
+  "model": "ollama/qwen3.6:35b",
+  "systemPrompt": "你是在隔离沙箱内工作的代码评审员。仅检查平台提供的 /inputs 仓库快照，使用 read 和 bash/rg 分析代码。报告具体发现和文件路径。不要尝试访问宿主机、外网或未授权数据。最后调用一次 report_result，返回 summary、findings 和空 artifacts。",
+  "skills": ["code-review"],
+  "mcpServers": [],
+  "tools": ["read", "bash"],
+  "allowedPaths": ["/workspace"],
+  "mounts": [],
+  "sandbox": { "image": "pi-runtime-sandbox:latest", "memoryMb": 512, "cpus": 1, "timeoutSec": 600 }
+}

@@ -1,0 +1,5 @@
+{
+  "approved": true,
+  "sourceRoot": ".",
+  "workflows": [{ "file": "platform-workflows/repo-review.json", "approved": true }]
+}

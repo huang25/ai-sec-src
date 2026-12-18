@@ -1,0 +1,183 @@
+/* D25 project adaptation: existing Aliyun runtime tokens and surfaces.
+   Source: user file-center phase-two requirements, 2026-10-28. No source-package changes. */
+.console-v02 .doc-space{min-width:0}
+.console-v02 .doc-tabs{display:flex;gap:28px;max-width:100%;overflow:auto;white-space:nowrap;padding:0;margin-bottom:26px}
+.console-v02 .doc-tabs>button{flex-shrink:0;min-height:46px;font-size:15px}
+.console-v02 .doc-tabs button[aria-selected=true]{color:var(--ay-action);border-bottom:2px solid currentColor;font-weight:600}
+.console-v02 .doc-overview-toolbar,.console-v02 .doc-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.console-v02 .doc-overview-toolbar h2{font-size:20px;margin:0}
+.console-v02 .doc-overview-toolbar p,.console-v02 .doc-panel-heading p{font-size:12px;margin:6px 0 0}
+.console-v02 .doc-scope-note{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.8;color:var(--ay-muted);margin:12px 0 20px}
+.console-v02 .doc-scope-note>.icon{width:16px;height:16px;flex-shrink:0;margin-top:3px}
+.console-v02 .doc-stat-strip{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
+.console-v02 .doc-stat-strip .ay-stat strong{font-size:29px;line-height:1.5;margin:8px 0}
+.console-v02 .doc-stat-strip small{font-size:12px;font-weight:400;margin-left:5px}
+.console-v02 .doc-overview-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.console-v02 .doc-overview-columns>.ay-panel{min-width:0}
+.console-v02 .doc-panel-heading h2{font-size:16px;margin:0}
+.console-v02 .doc-panel-heading .muted{font-size:12px}
+.console-v02 .doc-overview-table{min-width:0;width:100%}
+.console-v02 .doc-overview-table td,.console-v02 .doc-overview-table th{padding:13px 10px;font-size:13px}
+.console-v02 .doc-overview-table td:first-child{white-space:normal;overflow-wrap:anywhere}
+.console-v02 .doc-overview-table .doc-file-link{font-size:13px;white-space:normal;text-align:left;line-height:1.6}
+.console-v02 .doc-overview-operation-table{min-width:600px}
+.console-v02 .doc-trend{display:flex;align-items:flex-end;justify-content:space-around;gap:8px;min-height:200px;overflow:auto;padding-top:24px}
+.console-v02 .doc-trend-column{display:flex;flex:1;min-width:20px;flex-direction:column;align-items:center;gap:8px}
+.console-v02 .doc-trend-column>span{font-size:11px;color:var(--ay-muted)}
+.console-v02 .doc-trend-column>i{display:block;width:65%;max-width:26px;background:var(--ay-action);border-radius:4px 4px 0 0}
+.console-v02 .doc-trend-column small{font-size:10px;color:var(--ay-muted);white-space:nowrap}
+.console-v02 .doc-canvas-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+.console-v02 .doc-canvas-search{display:flex;align-items:center;gap:10px;border:1px solid var(--ay-border,#dce5f1);background:white;padding:0 13px;border-radius:8px;width:min(360px,100%);min-height:42px}
+.console-v02 .doc-canvas-search input{border:0;box-shadow:none;outline:none;padding:10px 0;min-width:0;width:100%;background:transparent;font-size:13px}
+.console-v02 .doc-canvas-search:focus-within{outline:2px solid var(--ay-action);outline-offset:2px}
+.console-v02 .doc-canvas-search>.icon{width:17px;color:var(--ay-muted);flex-shrink:0}
+.console-v02 .doc-canvas-actions,.console-v02 .doc-tree-filters,.console-v02 .doc-tree-view-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.console-v02 .doc-tree-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.console-v02 .doc-tree-toolbar select{font-size:12px;min-height:36px;padding:7px 28px 7px 12px;max-width:180px}
+.console-v02 .doc-tree-view-actions{gap:16px}.console-v02 .doc-tree-view-actions>.ay-link{font-size:12px}
+.console-v02 .doc-filter-details{position:relative;font-size:12px}
+.console-v02 .doc-filter-details>summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;min-height:36px}
+.console-v02 .doc-filter-details>summary .icon{width:15px}
+.console-v02 .doc-filter-popover{position:absolute;z-index:7;background:white;border:1px solid var(--ay-border,#dce5f1);padding:18px;border-radius:8px;box-shadow:0 8px 30px #22345c18;display:grid;gap:12px;min-width:250px;top:100%}
+.console-v02 .doc-filter-popover label{display:grid;gap:6px;font-size:12px}.console-v02 .doc-filter-popover input{min-height:36px}
+.console-v02 .doc-file-list-panel>.ay-panel-inner{padding:0 20px}
+.console-v02 .doc-tree-table{width:100%;min-width:760px;table-layout:fixed}
+.console-v02 .doc-tree-table th,.console-v02 .doc-tree-table td{padding:17px 12px;font-size:13px}
+.console-v02 .doc-tree-table th:first-child{width:auto}.console-v02 .doc-tree-table th:nth-child(2){width:84px}.console-v02 .doc-tree-table th:nth-child(3){width:72px}.console-v02 .doc-tree-table th:nth-child(4){width:130px}.console-v02 .doc-tree-table th:last-child{width:175px}
+.console-v02 .doc-tree-table th:last-child,.console-v02 .doc-tree-table td:last-child{position:sticky;right:0;background:white;z-index:2}
+.console-v02 .doc-tree-table th:last-child{background:#f7f9fd}
+.console-v02 .doc-tree-name{display:flex;align-items:center;gap:10px;min-width:0}
+.console-v02 .doc-tree-toggle,.console-v02 .doc-tree-toggle-placeholder{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:20px;height:28px;border:0;padding:0;background:transparent;color:var(--ay-muted);cursor:pointer}
+.console-v02 .doc-tree-toggle>.icon{width:14px;height:14px}
+.console-v02 .doc-tree-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#f0f4fc;color:#718cb7;border-radius:7px;width:32px;height:36px}
+.console-v02 .doc-tree-icon>.icon{width:18px;height:18px}
+.console-v02 .doc-tree-icon.folder{background:#edf3ff;color:var(--ay-action)}
+.console-v02 .doc-tree-name-body{display:flex;flex-direction:column;gap:5px;min-width:0}
+.console-v02 .doc-tree-primary{font-size:13px;line-height:1.6;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.console-v02 .doc-tree-folder .doc-tree-primary{font-weight:600;color:#253b5c}
+.console-v02 .doc-tree-name small{color:var(--ay-muted);font-size:11px;line-height:1.4;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:220px}
+.console-v02 .doc-tree-table .doc-tree-time{font-size:12px;white-space:nowrap;line-height:1.6;color:var(--ay-muted)}
+.console-v02 .doc-tree-row-actions{display:flex;align-items:center;gap:12px;white-space:nowrap;min-height:28px}
+.console-v02 .doc-tree-row-actions>.ay-link{font-size:12px}
+.console-v02 .doc-tree-more{position:relative;margin-left:auto}
+.console-v02 .doc-tree-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;width:26px;height:28px;color:var(--ay-muted)}
+.console-v02 .doc-tree-more>div{position:absolute;right:0;top:100%;padding:6px;min-width:140px;background:white;border:1px solid var(--ay-border,#dce5f1);box-shadow:0 8px 24px #253b5c20;border-radius:8px;z-index:15}
+.console-v02 .doc-tree-more button{display:block;border:0;background:transparent;width:100%;text-align:left;padding:9px 12px;cursor:pointer;font-size:12px;white-space:nowrap;border-radius:4px}
+.console-v02 .doc-tree-more button:hover{background:#f2f6fc}
+.console-v02 .doc-tree-table tr:has(.doc-tree-more[open]) td:last-child{z-index:20}
+.console-v02 .doc-tree-table tr:last-child .doc-tree-more>div{top:auto;bottom:100%}
+.console-v02 .doc-tree-footer{font-size:12px;color:var(--ay-muted)}
+.console-v02 .doc-library-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;font-size:12px;color:var(--ay-muted);flex-wrap:wrap}
+.console-v02 .doc-library-footer>span{display:flex;align-items:center;gap:8px;line-height:1.8}.console-v02 .doc-library-footer .icon{width:16px;height:16px}
+.console-v02 .document-modal{width:min(860px,calc(100vw - 40px));max-width:860px}
+.console-v02 .doc-form{display:grid;gap:20px}.console-v02 .doc-form label{display:grid;gap:9px;font-size:13px}.console-v02 .doc-form input,.console-v02 .doc-form select,.console-v02 .doc-form textarea{width:100%}
+.console-v02 .doc-form-hint{font-size:12px;color:var(--ay-muted);line-height:1.8}
+.console-v02 .doc-access-heading{display:flex;align-items:center;gap:12px;margin-bottom:22px}.console-v02 .doc-access-heading>div{flex:1;min-width:0}.console-v02 .doc-access-heading h3{margin:0;font-size:16px;overflow-wrap:anywhere}.console-v02 .doc-access-heading p{font-size:12px;color:var(--ay-muted);margin:7px 0 0;overflow-wrap:anywhere}
+.console-v02 .doc-access-mode{display:flex;gap:24px;font-size:13px}.console-v02 .doc-access-mode label{display:flex;align-items:center;gap:8px}
+.console-v02 .doc-access-mode input{width:auto}.console-v02 .doc-grant-search{max-width:310px;margin-bottom:16px}.console-v02 .doc-grant-search input{width:100%;font-size:13px}
+.console-v02 .doc-access-table{min-width:570px;width:100%}.console-v02 .doc-access-table th,.console-v02 .doc-access-table td{padding:12px 10px;text-align:center;font-size:12px}.console-v02 .doc-access-table th:first-child,.console-v02 .doc-access-table td:first-child{text-align:left;min-width:130px}.console-v02 .doc-access-table strong{font-size:13px}.console-v02 .doc-access-table small{display:block;color:var(--ay-muted);font-size:11px;margin-top:5px}.console-v02 .doc-access-table input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--ay-action)}
+.console-v02 .doc-access-table-wrap{max-height:380px;overflow:auto}.console-v02 .doc-access-group-title{border-left:1px solid #e3eaf5}.console-v02 .doc-access-table thead{position:sticky;top:0;z-index:1}
+.console-v02 .doc-upload-picker{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:25px 16px;border:1px dashed #bed0ee;border-radius:10px;background:#f8faff;position:relative;min-height:145px}.console-v02 .doc-upload-picker .icon{color:var(--ay-action);width:24px;height:24px}.console-v02 .doc-upload-picker strong{font-size:13px}.console-v02 .doc-upload-picker small{font-size:12px;color:var(--ay-muted)}.console-v02 .doc-upload-picker input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.console-v02 .doc-upload-queue{display:grid;gap:0;max-height:240px;overflow:auto}.console-v02 .doc-upload-queue>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #e3eaf5;font-size:12px}.console-v02 .doc-upload-queue strong{font-size:12px;display:block}.console-v02 .doc-upload-queue small{font-size:11px;color:var(--ay-muted);display:block;margin-top:6px}
+.console-v02 .doc-file-meta h3{font-size:18px;overflow-wrap:anywhere}.console-v02 .doc-file-meta p{font-size:12px;color:var(--ay-muted)}.console-v02 .doc-file-meta>div{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;color:var(--ay-muted)}
+.console-v02 .doc-preview-area{margin-top:20px;border:1px solid #e3eaf5;max-height:440px;overflow:auto;border-radius:8px;background:#fbfcff;min-height:180px}.console-v02 .doc-text-preview{padding:22px;line-height:1.8;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.console-v02 .doc-preview-area img{display:block;max-width:100%;max-height:420px;margin:auto}.console-v02 .doc-pdf-preview{width:100%;height:420px;border:0}
+@media(max-width:1100px){.console-v02 .doc-overview-columns{grid-template-columns:1fr}.console-v02 .doc-canvas-toolbar{flex-wrap:wrap}}
+@media(max-width:760px){.console-v02 .doc-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.console-v02 .doc-canvas-search{width:100%}.console-v02 .doc-canvas-actions{width:100%}.console-v02 .doc-tree-toolbar{align-items:flex-start}.console-v02 .doc-file-list-panel>.ay-panel-inner{padding:0 12px}.console-v02 .document-modal{width:calc(100vw - 24px)}.console-v02 .doc-tabs{gap:24px}}
+
+.console-v02 .doc-upload-choices{display:grid;grid-template-columns:1fr;gap:14px}@media(max-width:760px){.console-v02 .doc-upload-choices{grid-template-columns:1fr}}
+/* Fit the member matrix into the existing modal form contract. */
+.ay-page.console-v02 .document-modal.wide{width:min(900px,calc(100vw - 40px));max-width:900px}
+.ay-page.console-v02 .doc-grant-search{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;min-height:40px;height:40px;padding:0 12px;border:1px solid var(--ay-border,#dce5f1);border-radius:8px;background:white;margin:0 0 16px;max-width:300px}
+.ay-page.console-v02 .doc-grant-search>input{border:0!important;box-shadow:none!important;padding:8px 0!important;margin:0!important;min-height:0!important;height:36px;flex:1;min-width:0;width:100%;background:transparent}
+.ay-page.console-v02 .doc-grant-search>.icon{width:16px;height:16px;flex-shrink:0;color:var(--ay-muted)}
+.console-v02 .doc-access-table thead tr:nth-child(2) th:first-child{min-width:0;width:auto;text-align:center}
+.console-v02 .doc-access-table td:first-child{width:24%}
+@media(max-height:800px){.console-v02 .doc-access-heading{margin-bottom:16px}.console-v02 .document-modal .doc-scope-note{margin:8px 0 12px}.console-v02 .doc-access-table th,.console-v02 .doc-access-table td{padding:9px 10px}.console-v02 .doc-access-table-wrap{max-height:255px}}
+
+/* D28: keep only the page title and one description above team statistics. */
+.console-v02 .doc-overview-date-controls{justify-content:flex-end}
+/* D30: matched overview cards and one full-width responsive line plot. */
+.console-v02 .doc-overview-columns{align-items:stretch}
+.console-v02 .doc-overview-card{display:flex;min-width:0}
+.console-v02 .doc-overview-card>.ay-panel-inner{display:flex;flex-direction:column;width:100%;min-width:0;box-sizing:border-box}
+.console-v02 .doc-unified-overview .doc-panel-heading{align-items:flex-start;min-height:48px;margin-bottom:20px}
+.console-v02 .doc-panel-titles{min-width:0}
+.console-v02 .doc-panel-titles h2{font-size:16px;line-height:24px;margin:0}
+.console-v02 .doc-panel-titles p{font-size:12px;line-height:18px;margin:6px 0 0;color:var(--ay-muted)}
+.console-v02 .doc-panel-content{display:flex;flex-direction:column;flex:1;min-width:0}
+.console-v02 .doc-line-chart{display:flex;flex:1;width:100%;min-width:0;min-height:280px;overflow:hidden}
+.console-v02 .doc-line-svg{display:block;width:100%;height:100%;min-height:280px;overflow:hidden}
+.console-v02 .doc-line-svg:focus-visible{outline:2px solid var(--ay-action);outline-offset:-2px;border-radius:4px}
+.console-v02 .doc-trend-grid{stroke:var(--ay-border);stroke-dasharray:3 4;stroke-width:1}
+.console-v02 .doc-trend-unit,.console-v02 .doc-trend-y-label,.console-v02 .doc-trend-x-label{fill:var(--ay-muted);font-size:11px}
+.console-v02 .doc-trend-line{fill:none;stroke:var(--ay-action);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.console-v02 .doc-trend-point{fill:var(--ay-action)}
+.console-v02 .doc-trend-guide{stroke:var(--ay-border);stroke-dasharray:3 3}
+.console-v02 .doc-trend-active{fill:white;stroke:var(--ay-action);stroke-width:2}
+.console-v02 .doc-trend-tooltip rect{fill:white;stroke:var(--ay-border)}
+.console-v02 .doc-trend-tooltip text{font-size:11px;fill:var(--ay-text)}
+.console-v02 .doc-trend-empty{font-size:12px;fill:var(--ay-muted)}
+
+.console-v02 .doc-overview-columns>.doc-overview-card{margin:0!important;align-self:stretch}
+
+/* D31: bounded, searchable and paginated overview tables. Reuse runtime tokens. */
+.console-v02 .doc-bounded-stat-card{height:576px;overflow:hidden}
+.console-v02 .doc-bounded-stat-card>.ay-panel-inner{height:100%;overflow:hidden}
+.console-v02 .doc-bounded-stat-card .doc-panel-heading{flex-shrink:0}
+.console-v02 .doc-bounded-stat-card .doc-panel-content{min-height:0;overflow:hidden}
+.console-v02 .doc-stat-table{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
+.console-v02 .doc-stat-table-toolbar{display:flex;align-items:center;gap:10px;min-height:38px;margin-bottom:14px;flex-shrink:0}
+.console-v02 .doc-stat-table-toolbar input{width:min(260px,100%);min-width:0;height:38px;font-size:13px}
+.console-v02 .doc-stat-table-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.console-v02 .doc-stat-table-scroll:focus-visible{outline:2px solid var(--ay-action);outline-offset:-2px}
+.console-v02 .doc-stat-table table{table-layout:fixed}
+.console-v02 .doc-stat-table th{position:sticky;top:0;z-index:1;background:#f7f9fc}
+.console-v02 .doc-stat-table td{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;height:44px;box-sizing:border-box}
+.console-v02 .doc-stat-table .review-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;flex-shrink:0;margin-top:12px;padding-top:12px;min-height:70px;font-size:12px}
+.console-v02 .doc-stat-table .review-pagination>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.console-v02 .doc-stat-table .review-pagination select{font-size:12px;max-width:100px;min-width:0}
+.console-v02 .doc-stat-table .review-pagination .ay-btn{font-size:12px;padding:6px 9px;min-height:30px}
+.console-v02 .doc-stat-table-toolbar input{border:1px solid var(--ay-border);border-radius:6px;padding:0 12px;background:white;color:var(--ay-text)}
+
+/* D32: keep each search field on the right of its statistical-card title. */
+.console-v02 .doc-stat-table .doc-stat-table-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,180px);column-gap:12px;row-gap:6px;align-items:center;flex-shrink:0}
+.console-v02 .doc-stat-table-heading h2{line-height:24px;white-space:nowrap}
+.console-v02 .doc-stat-table-heading>.muted{grid-column:1/-1;margin:0;line-height:18px}
+.console-v02 .doc-stat-table-heading .doc-stat-table-toolbar{margin:0;min-height:34px}
+.console-v02 .doc-stat-table-heading input{width:100%;height:34px}
+
+/* D35: two-level employee access list; source: user permission-dialog feedback. */
+.console-v02 .doc-access-list{list-style:none;padding:0;margin:0 0 14px;max-height:320px;overflow:auto;overscroll-behavior:contain}
+.console-v02 .doc-access-member{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--ay-border)}
+.console-v02 .doc-access-member:first-child{padding-top:8px}
+.console-v02 .doc-access-member-info{min-width:0;flex:1}
+.console-v02 .doc-access-member-info strong{font-size:14px;overflow-wrap:anywhere}
+.console-v02 .doc-access-member-info>div{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--ay-muted)}
+.console-v02 .doc-access-member-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.console-v02 .doc-access-member-actions select{width:124px;min-height:36px;font-size:13px}
+.console-v02 .doc-access-member-actions button,.console-v02 .doc-access-remove-placeholder{width:28px;font-size:12px}
+@media(max-height:800px){.console-v02 .doc-access-list{max-height:240px}.console-v02 .doc-access-member{padding:12px 0}}
+@media(max-width:480px){.console-v02 .doc-access-member{gap:10px}.console-v02 .doc-access-member-actions{gap:8px}.console-v02 .doc-access-member-actions select{width:104px}}
+
+/* D36: quieter file rows, visible/dismissible actions and focused dialogs. */
+.console-v02 .doc-tree-more>summary{color:var(--ay-text);opacity:1;border-radius:5px}
+.console-v02 .doc-tree-more>summary>.icon{color:inherit;opacity:1;stroke-width:2.2}
+.console-v02 .doc-tree-more>summary:hover,.console-v02 .doc-tree-more[open]>summary{background:#edf3ff;color:var(--ay-action)}
+.console-v02 .doc-permission-description{font-size:13px;line-height:1.8;color:var(--ay-muted);margin-bottom:20px}
+.console-v02 .doc-inherit-action{margin-right:auto}
+.console-v02 .doc-access-list{max-height:360px;margin-bottom:0}
+.console-v02 .doc-pages-preview{background:#edf1f7;padding:24px}
+.console-v02 .doc-pages-preview article{background:white;max-width:680px;padding:32px;margin:0 auto 20px;box-shadow:0 2px 12px #253b5c12;min-height:260px}
+.console-v02 .doc-pages-preview article:last-child{margin-bottom:0}
+.console-v02 .doc-pages-preview h3{font-size:19px;line-height:1.6;margin:0 0 22px}
+.console-v02 .doc-pages-preview p{font-size:14px;line-height:1.9;white-space:pre-wrap;margin:0 0 12px;overflow-wrap:anywhere}
+.console-v02 .doc-sheet-preview{overflow:auto;max-height:420px}
+.console-v02 .doc-sheet-tabs{display:flex;position:sticky;top:0;z-index:1;gap:8px;background:#f7f9fc;padding:10px;border-bottom:1px solid var(--ay-border)}
+.console-v02 .doc-sheet-tabs button{padding:4px 12px;border-radius:4px;white-space:nowrap;font-size:12px}
+.console-v02 .doc-sheet-tabs button[aria-selected=true]{background:white;color:var(--ay-action)}
+.console-v02 .doc-sheet-preview table{min-width:100%;width:max-content}
+.console-v02 .doc-sheet-preview td,.console-v02 .doc-sheet-preview th{font-size:13px;padding:10px 14px;border:1px solid var(--ay-border);max-width:320px;overflow-wrap:anywhere}
+.console-v02 .doc-preview-area audio,.console-v02 .doc-preview-area video{display:block;width:100%;max-height:420px;margin:auto}
+@media(max-height:800px){.console-v02 .doc-access-list{max-height:300px}}
+@media(max-width:600px){.console-v02 .doc-pages-preview{padding:12px}.console-v02 .doc-pages-preview article{padding:20px}}
+.console-v02 .doc-tree-more>.doc-action-menu{position:fixed;inset:auto;margin:0;z-index:90;width:154px;max-height:calc(100dvh - 16px);overflow-y:auto;color:var(--ay-text)}

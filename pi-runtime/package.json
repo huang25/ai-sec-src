@@ -1,0 +1,40 @@
+{
+  "name": "pi-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Durable-backed, Docker-sandboxed workflow execution runtime",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "test": "node --test test/logger.test.mjs test/protocol.test.mjs test/output-artifacts.test.mjs test/migration.test.mjs test/plugins.test.mjs test/config.test.mjs test/recovery-session.test.mjs",
+    "migrate": "node migrate.mjs",
+    "test:platform": "node integration/platform.cjs",
+    "test:http": "PI_TEST_SCENARIO=http node integration/platform.cjs",
+    "test:resources": "PI_TEST_SCENARIO=resources node integration/platform.cjs",
+    "test:artifacts": "PI_TEST_SCENARIO=artifacts node integration/platform.cjs",
+    "test:rollout": "PI_TEST_SCENARIO=rollout node integration/platform.cjs",
+    "test:capacity": "PI_TEST_SCENARIO=capacity node integration/platform.cjs",
+    "test:ollama": "PI_TEST_OLLAMA=1 PI_TEST_SCENARIO=http node integration/platform.cjs",
+    "test:runtime": "node --test integration/runtime.test.mjs",
+    "test:recovery": "node --test test/recovery-session.test.mjs integration/recovery.test.mjs",
+    "dev": "node --env-file=.env --watch src/worker.ts",
+    "worker": "node src/worker.ts",
+    "check": "tsc --noEmit",
+    "lint": "node ../nest-admin/node_modules/eslint/bin/eslint.js"
+  },
+  "dependencies": {
+    "@earendil-works/chord": "1.3.0",
+    "@earendil-works/pi-ai": "1.3.0",
+    "@earendil-works/pi-durable": "1.3.0",
+    "@earendil-works/pi-mcp": "1.3.0",
+    "@modelcontextprotocol/sdk": "1.22.0",
+    "bull": "^4.16.5",
+    "typebox": "1.3.27"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "typescript": "5.9.3"
+  }
+}

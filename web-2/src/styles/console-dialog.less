@@ -1,0 +1,363 @@
+// 自定义弹窗和组件库弹窗共用尺寸、滚动区与表单规范。
+body:has(.figma-console-scope) {
+  --console-dialog-max-height: calc(100dvh - 160px);
+
+  .ant-modal-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    overflow: hidden;
+
+    &::before { display: none; }
+    .ant-modal {
+      top: 0;
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      max-height: var(--console-dialog-max-height);
+    }
+    .ant-modal-content {
+      display: flex;
+      flex-direction: column;
+      max-height: var(--console-dialog-max-height);
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-panel-radius);
+      background: var(--ui-surface);
+      color: var(--ui-text);
+      box-shadow: 0 16px 48px rgb(38 38 70 / 14%);
+    }
+    .ant-modal-header {
+      flex-shrink: 0;
+      margin: 0;
+      padding: 24px 56px 20px 24px;
+      background: transparent;
+      border-bottom: 1px solid var(--ui-line);
+    }
+    .ant-modal-title { color: var(--ui-text); font-size: 18px; font-weight: 600; line-height: 26px; }
+    .ant-modal-body {
+      min-height: 0;
+      padding: 24px;
+      overflow: auto;
+      overscroll-behavior: contain;
+      color: var(--ui-secondary);
+      font-size: 13px;
+      line-height: 22px;
+    }
+    .ant-modal-body :is(h3, h4) { color: var(--ui-text); font-size: 14px; font-weight: 500; }
+    .ant-modal-body label { color: var(--ui-secondary); font-size: 13px; font-weight: 400; }
+    .ant-modal-body label b { color: var(--ui-danger); }
+    .ant-modal-body :is(input, textarea)::placeholder { color: var(--ui-muted); }
+    .ant-modal-confirm-title { color: var(--ui-text); font-size: 18px; font-weight: 600; }
+    .ant-modal-footer {
+      flex-shrink: 0;
+      margin: 0;
+      padding: 16px 24px;
+      background: var(--ui-surface);
+      border-top: 1px solid var(--ui-line);
+    }
+    .ant-modal-close { top: 20px; inset-inline-end: 20px; color: var(--ui-muted); }
+    .ant-form-item { margin-bottom: 20px; }
+    .ant-form-item-label > label { color: var(--ui-secondary); font-size: 13px; font-weight: 400; }
+    .ant-input, .ant-input-affix-wrapper, .ant-input-number,
+    .ant-picker, .ant-select:not(.ant-select-customize-input) .ant-select-selector {
+      min-height: var(--ui-control-height);
+      border-color: transparent;
+      border-radius: var(--ui-control-radius);
+      background: var(--ui-control-fill);
+      font-size: 13px;
+      color: var(--ui-text);
+    }
+    .ant-input-affix-wrapper > input.ant-input { min-height: 0; background: transparent; }
+    .ant-input-number-input { height: calc(var(--ui-control-height) - 2px); }
+    .ant-select-single .ant-select-selector { align-items: center; }
+    .ant-select-single .ant-select-selection-item,
+    .ant-select-single .ant-select-selection-placeholder { line-height: calc(var(--ui-control-height) - 2px); }
+    textarea.ant-input { padding: 8px 12px; }
+    .ant-input:focus, .ant-input-affix-wrapper-focused, .ant-input-number-focused,
+    .ant-select-focused.ant-select .ant-select-selector {
+      border-color: var(--ui-accent);
+      box-shadow: none;
+    }
+  }
+
+  .modal-backdrop.ay-page.console-v02 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    overflow: hidden;
+
+    > .modal {
+      display: flex;
+      flex-direction: column;
+      width: 560px;
+      max-width: 100%;
+      height: auto;
+      min-height: 0;
+      max-height: var(--console-dialog-max-height);
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-panel-radius);
+      background: var(--ui-surface);
+      box-shadow: 0 16px 48px rgb(38 38 70 / 14%);
+
+      &.wide { width: 820px; }
+      .modal-header {
+        flex-shrink: 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 24px 24px 20px;
+        border-bottom: 1px solid var(--ui-line);
+        background: transparent;
+      }
+      .modal-header h2 { margin: 0; color: var(--ui-text); font-size: 18px; line-height: 26px; font-weight: 600; }
+      .modal-header .eyebrow { display: none; }
+      .modal-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 24px;
+        overflow: auto;
+        overscroll-behavior: contain;
+        color: var(--ui-secondary);
+        font-size: 13px;
+        line-height: 22px;
+      }
+      .modal-footer {
+        display: flex;
+        flex-shrink: 0;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 16px 24px;
+        border-top: 1px solid var(--ui-line);
+        background: var(--ui-surface);
+      }
+      .modal-body form { display: flex; flex-direction: column; gap: 20px; }
+      .modal-body form > label { margin-bottom: 0; }
+      .modal-body label:not(.inline-check) {
+        color: var(--ui-secondary);
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 22px;
+      }
+      .modal-body label > :is(input, textarea, select, .console-select-field, .console-date-field, .console-input, .ant-select) { margin-top: 6px; }
+      .modal-body :is(input:not([type='checkbox'], [type='radio'], [type='file'], .semi-input, .ant-select-selection-search-input), textarea, select) {
+        width: 100%;
+        height: var(--ui-control-height);
+        min-height: var(--ui-control-height);
+        padding: 8px 12px;
+        border: 1px solid transparent;
+        border-radius: var(--ui-control-radius);
+        background: var(--ui-control-fill);
+        color: var(--ui-text);
+        font: inherit;
+        box-shadow: none;
+
+        &:hover { background-color: var(--ui-control-hover); }
+        &:focus { border-color: var(--ui-accent); outline: 0; box-shadow: none; }
+        &:disabled { color: var(--ui-muted); cursor: not-allowed; opacity: .6; }
+      }
+      .modal-body textarea { height: auto; min-height: 84px; resize: vertical; }
+      .modal-body :is(.semi-select, .semi-input-wrapper, .semi-datepicker) input { background: transparent; }
+    }
+  }
+
+  .console-dialog-title { color: var(--ui-text); font-size: 18px; line-height: 26px; font-weight: 600; }
+  .console-dialog .pi-detail-body { max-height: none; overflow: visible; }
+  .console-dialog-description,
+  .modal .modal-header .console-dialog-description {
+    margin: 6px 0 0;
+    color: var(--ui-muted);
+    font-size: 13px;
+    line-height: 22px;
+    font-weight: 400;
+  }
+  .console-help {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 22px;
+    padding: 0;
+    margin-inline-start: 4px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ui-muted);
+    font-size: 14px;
+    line-height: 1;
+    vertical-align: middle;
+    cursor: help;
+
+    &:hover, &:focus-visible { color: var(--ui-accent); outline: 2px solid var(--ui-accent-tint); outline-offset: 2px; }
+  }
+  .console-help-tooltip { max-width: 360px; font-size: 12px; line-height: 20px; }
+  .console-help-tooltip :is(p, div) { margin-block: 0; }
+}
+
+// 弹窗标题、字段标题和填写区域采用统一的层级与间距。
+body:has(.figma-console-scope) {
+  :is(.ant-modal-title, .console-dialog-title, .ant-modal-confirm-title),
+  .modal-backdrop.ay-page.console-v02 > .modal .modal-header h2 {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--ui-text);
+  }
+  .ant-modal-wrap .ant-form-item-label { padding: 0 0 8px; }
+  .ant-modal-wrap .ant-form-item-label > label {
+    height: auto;
+    color: var(--ui-text);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+  .modal-backdrop.ay-page.console-v02 > .modal {
+    .modal-body label:not(:has(input[type='checkbox'], input[type='radio'])) {
+      display: block;
+      margin: 0;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--ui-text);
+    }
+    .modal-body label > :is(input:not([type='checkbox'], [type='radio']), textarea, select,
+      .console-select-field, .console-date-field, .console-input, .ant-select) {
+      display: block;
+      margin: 8px 0 0;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 22px;
+    }
+    .modal-body form > :is(.ay-actions, .review-test-controls) {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: -12px 0 0;
+    }
+    .modal-body label + .gw-mappings { margin-top: -12px; }
+    .modal-body label:has(input[type='checkbox'], input[type='radio']) {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ui-secondary);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22px;
+    }
+    .modal-body label > input:is([type='checkbox'], [type='radio']) {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--ui-accent);
+    }
+    .modal-footer { align-items: center; flex-wrap: wrap; gap: 8px; }
+  }
+  .ant-modal-wrap :is(.ant-checkbox-wrapper, .ant-radio-wrapper) { align-items: center; }
+  .ant-modal-wrap :is(.ant-checkbox, .ant-radio) { top: 0; align-self: center; }
+  :is(.modal-footer, .ant-modal-footer) .console-dialog-error {
+    flex: 1 1 180px;
+    margin: 0 auto 0 0;
+    text-align: left;
+    color: var(--ui-danger);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+  }
+  .modal .console-field-error {
+    display: block;
+    margin: 6px 0 0;
+    color: var(--ui-danger);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  .modal :is(input, textarea)[aria-invalid='true'] { border-color: var(--ui-danger); }
+}
+body:has(.figma-console-scope) .ant-modal-wrap {
+  // 只处理字段所在的栅格行，避免给表单标题/输入区的内部行重复增加间距。
+  .ant-modal-body .ant-row:has(> .ant-col > .ant-form-item) {
+    margin-inline: -8px !important;
+
+    > .ant-col {
+      min-width: 0;
+      padding-inline: 8px !important;
+    }
+  }
+  .ant-modal-body :is(h3, h4),
+  .ant-modal-body label:not(:has(input[type='checkbox'], input[type='radio']), .ant-checkbox-wrapper, .ant-radio-wrapper) {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--ui-text);
+  }
+  .ant-modal-footer { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+  .ant-modal-footer > .ant-btn + .ant-btn { margin-inline-start: 0; }
+}
+
+@media (max-width: 600px) {
+  body:has(.figma-console-scope) .ant-modal-wrap .ant-modal-body
+    .ant-row:has(> .ant-col > .ant-form-item) > .ant-col {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+// Key 表单把同一设置的输入与勾选项放在一个紧凑字段组内。
+body:has(.figma-console-scope) .modal-backdrop.ay-page.console-v02 > .modal .modal-body {
+  form.key-form { gap: 16px; }
+  .key-form .key-form-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .key-form .key-form-field > label { margin: 0; }
+  .key-form .key-field-title { color: var(--ui-text); font-size: 16px; font-weight: 600; line-height: 24px; }
+  .key-form .key-limit-grid { align-items: start; gap: 16px; margin: 0; }
+  .key-form .key-model-options .check-option { min-height: 0; padding: 10px 12px; }
+  .key-form .key-model-options .check-option strong { font-size: 14px; line-height: 22px; }
+  .key-form .key-model-options .check-option small { margin-top: 2px; line-height: 20px; }
+  .key-form .inline-check { min-height: 22px; margin: 0; gap: 8px; }
+  .key-form textarea.key-ip-whitelist { height: 84px; min-height: 84px; padding: 8px 12px; line-height: 22px; }
+}
+
+// 外部系统表单：白色底层、浅灰分区、较深的填写区域，避免多层浅蓝混在一起。
+body:has(.figma-console-scope) .external-system-dialog {
+  --ui-control-fill: #e9ecf3;
+  --ui-control-hover: #e1e5ef;
+
+  .ant-modal-body,
+  .ant-modal-header,
+  .ant-modal-footer { background: #fff; }
+
+  .workflow-surface {
+    .pi-form-stack { gap: 16px; }
+    .pi-form-section {
+      background: #f6f7fb;
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-card-radius);
+    }
+    .pi-form-section-head { padding: 16px 16px 0; gap: 10px; }
+    .pi-form-section-head strong {
+      color: var(--ui-text);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 26px;
+    }
+    .pi-form-section-head p {
+      margin: 4px 0 0;
+      color: var(--ui-muted);
+      font-size: 13px;
+      line-height: 20px;
+    }
+    .pi-form-section-body { padding: 16px; }
+    .pi-form-section-body .ant-form-item { margin-bottom: 16px; }
+    .pi-form-section-body .ant-form-item:last-child { margin-bottom: 0; }
+    .pi-action-table thead { background: var(--ui-control-fill); }
+    .pi-action-table tbody { background: #fff; }
+  }
+}

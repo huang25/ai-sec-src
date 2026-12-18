@@ -1,0 +1,6 @@
+# Deployment entrypoints are executed by Linux Bash, including Windows checkouts.
+docker/scripts/*.sh text eol=lf
+docker/.env.example text eol=lf
+docker/.env.mini.example text eol=lf
+docker/mini/*.sh text eol=lf
+nest-admin/deploy/init/*.sh text eol=lf

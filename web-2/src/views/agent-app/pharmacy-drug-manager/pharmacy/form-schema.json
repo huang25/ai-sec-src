@@ -1,0 +1,371 @@
+{
+  "schema": "form.v1",
+  "version": "1.0.0",
+  "key": "pharmacy_drug_first_record",
+  "title": "药品首营资料",
+  "layout": {
+    "columns": 2,
+    "labelWidth": 120,
+    "labelAlign": "right",
+    "gutter": 16
+  },
+  "groups": [
+    { "code": "basic", "label": "基本信息", "order": 10 },
+    { "code": "approval", "label": "批准与注册", "order": 20 },
+    { "code": "maker", "label": "企业信息", "order": 30 },
+    { "code": "leaflet", "label": "说明书与用法", "order": 40 },
+    { "code": "identifier", "label": "编码信息", "order": 50 }
+  ],
+  "valuePolicy": {
+    "invalidValue": "clear",
+    "pruneHidden": true
+  },
+  "fields": [
+    {
+      "code": "genericName",
+      "label": "通用名称",
+      "type": "input",
+      "group": "basic",
+      "order": 10,
+      "required": true,
+      "placeholder": "如：感冒灵胶囊",
+      "props": { "maxlength": 100 },
+      "ocr": { "aliases": ["通用名称", "药品名称"] }
+    },
+    {
+      "code": "productName",
+      "label": "商品名称",
+      "type": "input",
+      "group": "basic",
+      "order": 20,
+      "placeholder": "如：可尔生",
+      "props": { "maxlength": 100 },
+      "ocr": { "aliases": ["商品名称", "商品名"] }
+    },
+    {
+      "code": "englishName",
+      "label": "英文名称",
+      "type": "input",
+      "group": "basic",
+      "order": 30,
+      "props": { "maxlength": 200 },
+      "rules": [
+        { "pattern": "^[A-Za-z0-9 .,'\\-()/]*$", "message": "英文名称只允许字母、数字与常见符号", "trigger": "blur" }
+      ],
+      "ocr": { "aliases": ["英文名称"] }
+    },
+    {
+      "code": "pinyin",
+      "label": "汉语拼音",
+      "type": "input",
+      "group": "basic",
+      "order": 40,
+      "props": { "maxlength": 100 },
+      "ocr": { "aliases": ["汉语拼音", "拼音"] }
+    },
+    {
+      "code": "spec",
+      "label": "规格",
+      "type": "input",
+      "group": "basic",
+      "order": 50,
+      "placeholder": "如：0.5g × 24粒",
+      "props": { "maxlength": 100 },
+      "ocr": { "aliases": ["规格"] }
+    },
+    {
+      "code": "packaging",
+      "label": "包装",
+      "type": "input",
+      "group": "basic",
+      "order": 60,
+      "props": { "textarea": true, "rows": 2, "maxlength": 200 },
+      "ocr": { "aliases": ["包装"] }
+    },
+    {
+      "code": "dosageForm",
+      "label": "剂型",
+      "type": "select",
+      "group": "basic",
+      "order": 70,
+      "placeholder": "请选择剂型",
+      "props": { "showSearch": true, "allowClear": true },
+      "options": {
+        "source": "static",
+        "items": [
+          { "label": "胶囊剂", "value": "胶囊剂" },
+          { "label": "片剂", "value": "片剂" },
+          { "label": "颗粒剂", "value": "颗粒剂" },
+          { "label": "缓释胶囊", "value": "缓释胶囊" },
+          { "label": "注射剂", "value": "注射剂" }
+        ]
+      },
+      "ocr": { "aliases": ["剂型"] }
+    },
+    {
+      "code": "drugCategory",
+      "label": "药品分类",
+      "type": "radio",
+      "group": "basic",
+      "order": 80,
+      "required": true,
+      "props": { "optionType": "button" },
+      "options": {
+        "source": "static",
+        "items": [
+          { "label": "化学药品", "value": "A" },
+          { "label": "中成药", "value": "B" },
+          { "label": "生物制品", "value": "C" },
+          { "label": "医疗器械", "value": "D" }
+        ]
+      },
+      "ocr": { "aliases": ["药品分类", "商品分类"] }
+    },
+    {
+      "code": "prescription",
+      "label": "处方药",
+      "type": "switch",
+      "group": "basic",
+      "order": 90,
+      "defaultValue": false,
+      "props": { "checkedChildren": "是", "unCheckedChildren": "否" },
+      "ocr": { "aliases": ["处方药"] }
+    },
+    {
+      "code": "specialCategories",
+      "label": "特殊管理药品",
+      "type": "checkbox",
+      "group": "basic",
+      "order": 100,
+      "span": 24,
+      "options": {
+        "source": "static",
+        "items": [
+          { "label": "麻醉药品", "value": "麻醉药品" },
+          { "label": "精神药品", "value": "精神药品" },
+          { "label": "医疗用毒性药品", "value": "医疗用毒性药品" },
+          { "label": "放射性药品", "value": "放射性药品" }
+        ]
+      }
+    },
+    {
+      "code": "approvalNo",
+      "label": "批准文号",
+      "type": "input",
+      "group": "approval",
+      "order": 200,
+      "placeholder": "如：国药准字Z20056001",
+      "props": { "maxlength": 50 },
+      "rules": [
+        { "pattern": "^国药准字", "message": "批准文号应以「国药准字」开头", "trigger": "blur" }
+      ],
+      "ocr": { "aliases": ["批准文号"] }
+    },
+    {
+      "code": "standard",
+      "label": "执行标准",
+      "type": "input",
+      "group": "approval",
+      "order": 210,
+      "props": { "maxlength": 100 },
+      "ocr": { "aliases": ["执行标准"] }
+    },
+    {
+      "code": "manufacturer",
+      "label": "生产企业",
+      "type": "input",
+      "group": "maker",
+      "order": 300,
+      "required": true,
+      "props": { "maxlength": 100 },
+      "ocr": { "aliases": ["生产企业", "生产厂家"] }
+    },
+    {
+      "code": "mah",
+      "label": "上市许可持有人",
+      "type": "input",
+      "group": "maker",
+      "order": 310,
+      "props": { "maxlength": 100 },
+      "ocr": { "aliases": ["上市许可持有人", "持有人"] }
+    },
+    {
+      "code": "registeredAddress",
+      "label": "注册地址",
+      "type": "input",
+      "group": "maker",
+      "order": 320,
+      "props": { "maxlength": 200 },
+      "ocr": { "aliases": ["注册地址"] }
+    },
+    {
+      "code": "productionAddress",
+      "label": "生产地址",
+      "type": "input",
+      "group": "maker",
+      "order": 330,
+      "props": { "maxlength": 200 },
+      "ocr": { "aliases": ["生产地址"] }
+    },
+    {
+      "code": "phone",
+      "label": "电话号码",
+      "type": "input",
+      "group": "maker",
+      "order": 340,
+      "props": { "maxlength": 30 },
+      "rules": [
+        { "pattern": "^[0-9+()\\-\\s]{6,30}$", "message": "电话号码格式不正确", "trigger": "blur" }
+      ],
+      "ocr": { "aliases": ["电话号码", "电话"] }
+    },
+    {
+      "code": "storage",
+      "label": "贮藏",
+      "type": "select",
+      "group": "leaflet",
+      "order": 400,
+      "placeholder": "请选择或搜索贮藏条件",
+      "deps": ["drugCategory", "dosageForm"],
+      "props": { "showSearch": true, "allowClear": true },
+      "options": {
+        "source": "remote",
+        "remote": {
+          "url": "/api/pharmacy/options/storage",
+          "method": "GET",
+          "params": { "category": "${values.drugCategory}", "dosageForm": "${values.dosageForm}" },
+          "path": "data",
+          "labelKey": "label",
+          "valueKey": "value"
+        },
+        "trigger": ["mount", "depsChange"],
+        "debounce": 300,
+        "cacheKey": "storage:${values.drugCategory}:${values.dosageForm}",
+        "fallback": [
+          { "label": "密封，在阴凉干燥处保存（不超过20℃）", "value": "cool-dry" },
+          { "label": "密封，常温保存", "value": "room" },
+          { "label": "遮光，密封保存", "value": "dark" },
+          { "label": "冷藏（2-8℃）", "value": "cold" }
+        ],
+        "emptyText": "暂无可选贮藏条件"
+      },
+      "ocr": { "aliases": ["贮藏", "储存条件", "贮藏条件"] }
+    },
+    {
+      "code": "shelfLife",
+      "label": "有效期",
+      "type": "inputNumber",
+      "group": "leaflet",
+      "order": 410,
+      "props": { "addonAfter": "个月", "min": 1, "max": 1200, "precision": 0 },
+      "ocr": { "aliases": ["有效期", "有效期至"] }
+    },
+    {
+      "code": "indications",
+      "label": "功能主治",
+      "type": "input",
+      "group": "leaflet",
+      "order": 420,
+      "span": 24,
+      "props": { "textarea": true, "rows": 4, "maxlength": 1000 },
+      "ocr": { "aliases": ["功能主治", "适应症"] }
+    },
+    {
+      "code": "dosage",
+      "label": "用法用量",
+      "type": "input",
+      "group": "leaflet",
+      "order": 430,
+      "span": 24,
+      "props": { "textarea": true, "rows": 3, "maxlength": 1000 },
+      "ocr": { "aliases": ["用法用量"] }
+    },
+    {
+      "code": "adverseReactions",
+      "label": "不良反应",
+      "type": "input",
+      "group": "leaflet",
+      "order": 440,
+      "span": 24,
+      "props": { "textarea": true, "rows": 3, "maxlength": 1000 },
+      "ocr": { "aliases": ["不良反应"] }
+    },
+    {
+      "code": "contraindications",
+      "label": "禁忌",
+      "type": "input",
+      "group": "leaflet",
+      "order": 450,
+      "span": 24,
+      "props": { "textarea": true, "rows": 3, "maxlength": 1000 },
+      "ocr": { "aliases": ["禁忌"] }
+    },
+    {
+      "code": "precautions",
+      "label": "注意事项",
+      "type": "input",
+      "group": "leaflet",
+      "order": 460,
+      "span": 24,
+      "props": { "textarea": true, "rows": 3, "maxlength": 1000 },
+      "ocr": { "aliases": ["注意事项"] }
+    },
+    {
+      "code": "barcode",
+      "label": "条形码",
+      "type": "input",
+      "group": "identifier",
+      "order": 500,
+      "props": { "maxlength": 14 },
+      "rules": [
+        { "pattern": "^\\d{8,14}$", "message": "条形码应为 8-14 位数字", "trigger": "blur" }
+      ],
+      "ocr": { "aliases": ["条形码", "条码", "商品条码"] }
+    },
+    {
+      "code": "traceCode",
+      "label": "追溯码小码",
+      "type": "input",
+      "group": "identifier",
+      "order": 510,
+      "props": { "maxlength": 64 },
+      "ocr": { "aliases": ["追溯码小码", "追溯码", "药品追溯码"] }
+    }
+  ],
+  "linkages": [
+    {
+      "id": "product-name-a-restrict-category",
+      "priority": 100,
+      "when": { "field": "productName", "operator": "eq", "value": "A" },
+      "then": [
+        { "target": "drugCategory", "effect": "options", "mode": "include", "values": ["B", "C"] }
+      ],
+      "otherwise": [
+        { "target": "drugCategory", "effect": "options", "mode": "reset" }
+      ]
+    },
+    {
+      "id": "prescription-requires-approval",
+      "priority": 90,
+      "when": { "field": "prescription", "operator": "eq", "value": true },
+      "then": [
+        { "target": "approvalNo", "effect": "required", "value": true }
+      ],
+      "otherwise": [
+        { "target": "approvalNo", "effect": "required", "value": false }
+      ]
+    },
+    {
+      "id": "special-category-forces-prescription",
+      "priority": 80,
+      "when": { "field": "specialCategories", "operator": "notEmpty" },
+      "then": [
+        { "target": "prescription", "effect": "value", "value": true },
+        { "target": "prescription", "effect": "disabled", "value": true }
+      ],
+      "otherwise": [
+        { "target": "prescription", "effect": "disabled", "value": false }
+      ]
+    }
+  ]
+}

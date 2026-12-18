@@ -1,0 +1,565 @@
+/* Teaching Agent Styles */
+
+.teach-workbench {
+  padding: 24px;
+}
+
+.teach-workbench-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.teach-task-list {
+  margin-top: 16px;
+}
+
+.teach-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.teach-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.teach-status.awaiting_review { background: color-mix(in srgb, var(--ui-warning) 10%, transparent); color: var(--ui-warning); }
+.teach-status.awaiting_review i { background: var(--ui-warning); }
+
+.teach-status.queued { background: color-mix(in srgb, var(--ui-warning) 10%, transparent); color: var(--ui-warning); }
+.teach-status.queued i { background: var(--ui-warning); }
+
+.teach-status.running { background: color-mix(in srgb, var(--ui-accent) 10%, transparent); color: var(--ui-accent); }
+.teach-status.running i { background: var(--ui-accent); animation: teach-pulse 1.5s infinite; }
+
+.teach-status.done { background: color-mix(in srgb, var(--ui-success) 10%, transparent); color: var(--ui-success); }
+.teach-status.done i { background: var(--ui-success); }
+
+.teach-status.failed { background: color-mix(in srgb, var(--ui-danger) 10%, transparent); color: var(--ui-danger); }
+.teach-status.failed i { background: var(--ui-danger); }
+
+@keyframes teach-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Task Detail */
+.teach-detail {
+  padding: 24px;
+}
+
+.teach-detail-bar {
+  margin-bottom: 20px;
+}
+
+.teach-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--ui-line);
+  margin-bottom: 20px;
+}
+
+.teach-detail-heading h2 {
+  font-size: 18px;
+  color: var(--ui-text);
+  margin: 0 0 4px;
+}
+
+.teach-detail-heading p {
+  font-size: 13px;
+  color: var(--ui-muted);
+  margin: 0;
+}
+
+.teach-detail-heading p span {
+  margin: 0 6px;
+  color: var(--ui-placeholder);
+}
+
+.teach-detail-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+}
+
+.teach-source-panel {
+  border: 1px solid var(--ui-line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.teach-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.teach-panel-title h3 {
+  font-size: 16px;
+  color: var(--ui-text);
+  margin: 0;
+}
+
+.teach-media-stage {
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.teach-media-stage audio {
+  width: 100%;
+}
+
+.teach-media-placeholder {
+  text-align: center;
+  color: var(--ui-secondary);
+  padding: 40px 20px;
+}
+
+.teach-media-placeholder span {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.teach-media-placeholder strong {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.teach-media-placeholder small {
+  font-size: 12px;
+  color: var(--ui-placeholder);
+}
+
+.teach-media-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+
+.teach-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ui-success);
+  margin-right: 4px;
+}
+
+.teach-result-panel {
+  border: 1px solid var(--ui-line);
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 400px;
+}
+
+.teach-result-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: #fafbfe;
+  border-radius: 8px;
+  border: 1px solid #e1e7f0;
+}
+
+.teach-result-progress.failed {
+  background: #fff9f9;
+  border-color: #eed3d3;
+}
+
+.teach-result-progress strong {
+  font-size: 16px;
+  color: var(--ui-text);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.teach-result-progress p {
+  font-size: 13px;
+  color: var(--ui-muted);
+  margin: 0;
+}
+
+.teach-result-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.teach-result-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ui-muted);
+}
+
+.teach-result-empty span {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.teach-result-empty h3 {
+  font-size: 16px;
+  color: var(--ui-secondary);
+  margin: 0 0 8px;
+}
+
+.teach-result-empty p {
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.teach-result-empty small {
+  font-size: 12px;
+  color: var(--ui-placeholder);
+}
+
+.teach-activity {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: #fafbfe;
+  border-radius: 8px;
+  border: 1px solid #e1e7f0;
+}
+
+.teach-activity summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--ui-secondary);
+  font-weight: 600;
+}
+
+.teach-activity p {
+  font-size: 12px;
+  color: var(--ui-muted);
+  margin: 8px 0 0;
+}
+
+.teach-activity p span {
+  color: var(--ui-placeholder);
+  margin-right: 8px;
+}
+
+/* Filters */
+.teach-inline-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+/* Modal Task Info */
+.teach-modal-task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: var(--ui-table-head);
+  border-radius: 8px;
+}
+
+.teach-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.teach-field {
+  display: grid;
+  gap: 6px;
+}
+
+.teach-field label {
+  font-size: 13px;
+  color: var(--ui-secondary);
+}
+
+.teach-field label b {
+  color: var(--ui-danger);
+}
+
+.teach-muted {
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+
+.teach-error {
+  color: var(--ui-danger);
+  font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .teach-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 工作台和任务列表 */
+/* 水平留白由布局壳 ay-console-main 提供，这里不再额外加 padding，保证与壳层大标题左对齐 */
+.teach-workbench {
+  --t-ink: var(--ui-text);
+  --t-muted: var(--ui-muted);
+  --t-line: var(--ui-line);
+  --t-blue: var(--ui-accent);
+  padding: 0;
+}
+
+/* 顶部 hero：介绍 + 上传（大标题与统计由布局壳标题栏渲染） */
+.teach-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 28px;
+}
+.teach-hero-copy {
+  max-width: 760px;
+  margin-top: 0;
+}
+.teach-hero-upload.ant-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--ui-control-height);
+  padding: 5px 12px;
+  border-radius: var(--ui-control-radius);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+/* ---------- 任务面板 ---------- */
+.teach-task-panel {
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+.teach-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.teach-toolbar-actions .ant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: var(--ui-control-height);
+  padding: 5px 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-control-radius);
+  background: #fff;
+  color: var(--ui-secondary);
+  font-weight: 500;
+  font-size: 14px;
+}
+/* 保留批量操作的禁用状态。 */
+.teach-toolbar-actions .ant-btn-primary:disabled {
+  background: var(--ui-primary-gradient);
+  border-color: transparent;
+  color: #fff;
+  opacity: 0.45;
+}
+
+/* 批量测评确认弹窗中的课程清单 */
+.teach-evaluation-confirm {
+  max-height: 320px;
+  overflow: auto;
+  margin-top: 8px;
+}
+.teach-evaluation-confirm > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ui-line);
+  display: grid;
+  gap: 2px;
+  color: var(--ui-secondary);
+}
+.teach-evaluation-confirm > div:last-child {
+  border-bottom: none;
+}
+.teach-evaluation-confirm small {
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+
+.teach-task-toolbar {
+  padding: 0;
+  margin-bottom: 20px;
+}
+.teach-task-toolbar .teach-inline-filters { margin-bottom: 0; }
+
+
+/* ---------- 状态标签（front 风格） ---------- */
+.teach-workbench .teach-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: var(--ui-muted);
+  background: #f1f5fb;
+  white-space: nowrap;
+}
+.teach-workbench .teach-status i {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+  animation: none;
+}
+.teach-workbench .teach-status.done {
+  background: color-mix(in srgb, var(--ui-success) 10%, transparent);
+  color: var(--ui-success);
+}
+.teach-workbench .teach-status.running {
+  background: var(--ui-accent-tint);
+  color: var(--ui-accent);
+}
+.teach-workbench .teach-status.failed {
+  background: color-mix(in srgb, var(--ui-danger) 10%, transparent);
+  color: var(--ui-danger);
+}
+.teach-workbench .teach-status.queued {
+  background: color-mix(in srgb, var(--ui-warning) 10%, transparent);
+  color: var(--ui-warning);
+}
+.teach-workbench .teach-status.awaiting_review {
+  background: color-mix(in srgb, var(--ui-warning) 10%, transparent);
+  color: var(--ui-warning);
+}
+.teach-workbench .teach-status.awaiting_review i {
+  background: currentColor;
+}
+
+/* ---------- antd 表格美化（front 风格） ---------- */
+.teach-workbench .teach-table-antd .ant-table {
+  font-size: 13px;
+  color: var(--ui-secondary);
+}
+.teach-workbench .teach-table-antd .ant-table-container {
+  border-radius: 0;
+}
+.teach-workbench .teach-table-antd .ant-table .ant-table-thead > tr > th {
+  background: var(--ui-table-head);
+  border-block: 1px solid var(--ui-line);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--ui-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.teach-workbench .teach-table-antd .ant-table .ant-table-tbody > tr > td {
+  padding: 16px;
+  border-bottom: 1px solid var(--ui-line);
+  vertical-align: middle;
+}
+.teach-workbench .teach-table-antd .ant-table-tbody > tr:hover > td {
+  background: var(--ui-table-hover);
+}
+.teach-workbench .teach-table-antd .ant-table-row .teach-title {
+  font-weight: 550;
+  color: var(--ui-secondary);
+}
+
+/* ---------- 行操作（front 风格 link） ---------- */
+.teach-workbench .teach-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.teach-workbench .teach-row-actions .ant-btn-link {
+  color: var(--ui-accent);
+  font-size: 12px;
+  padding: 0;
+}
+.teach-workbench .teach-row-actions .ant-btn-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 分页（front 风格） ---------- */
+.teach-workbench .teach-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-top: 1px solid var(--ui-line);
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+.teach-workbench .teach-pagination > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Figma 52:548：296×268参考卡片，封面16:9；宽度仍按视频站式网格流动适配。 */
+.teach-task-panel { container-type: inline-size; }
+.teach-course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 296px), 1fr)); gap: 16px 12px; }
+.teach-course-card { box-sizing: border-box; min-width: 0; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #f9f9f9; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+.teach-course-media { position: relative; aspect-ratio: 16 / 9; }
+.teach-course-cover-link { display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 12px 12px 0 0; background: transparent; cursor: pointer; }
+.teach-course-status-overlay { position: absolute; z-index: 2; bottom: 8px; left: 12px; padding: 3px 8px; border-radius: 4px; background: var(--teach-status-color, var(--ui-accent)); color: #fff; font-size: 12px; font-weight: 500; line-height: 18px; pointer-events: none; }
+.teach-course-status-overlay[data-status='awaiting_review'] { --teach-status-color: var(--ui-warning); }
+.teach-course-status-overlay[data-status='queued'],
+.teach-course-status-overlay[data-status='running'] { display: inline-flex; align-items: center; gap: 2px; padding: 3px 10px 3px 6px; background: rgb(255 255 255 / 80%); color: var(--ui-accent); line-height: 17px; }
+.teach-course-status-overlay[data-status='done'] { --teach-status-color: var(--ui-success); }
+.teach-course-status-overlay[data-status='failed'] { --teach-status-color: var(--ui-danger); }
+.teach-course-info { box-sizing: border-box; height: 102px; padding: 12px 12px 14px; }
+.teach-workbench .teach-course-card .teach-course-title { display: block; width: 100%; height: 22px; padding: 0; margin: 0; border: 0; background: transparent; color: var(--ui-text); font: inherit; font-size: 16px; font-weight: 500; line-height: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; cursor: pointer; }
+.teach-course-meta { display: flex; align-items: center; gap: 8px; height: 20px; margin-top: 4px; overflow: hidden; color: var(--ui-muted); font-size: 14px; font-weight: 400; line-height: 20px; }
+.teach-course-meta span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.teach-course-meta img { flex: none; }
+.teach-course-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: 20px; margin-top: 10px; }
+.teach-course-date { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ui-muted); font-size: 13px; font-weight: 400; line-height: 20px; }
+.teach-course-actions { display: flex; flex: none; align-items: center; gap: 12px; }
+.teach-workbench .teach-course-actions .ant-btn { display: inline-flex; flex: none; align-items: center; gap: 2px; height: 20px; padding: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ui-accent); }
+.teach-workbench .teach-course-actions .ant-btn-text { width: 16px; min-width: 16px; font-weight: 400; color: var(--ui-muted); }
+.teach-course-select { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; width: 20px; height: 20px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.teach-course-select-empty { box-sizing: border-box; width: 20px; height: 20px; border: 1px solid #aaabb1; border-radius: 4px; background: #fff; }
+.teach-course-select:focus-visible, .teach-course-cover-link:focus-visible, .teach-course-title:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.teach-course-empty { padding: 48px 0; }
+.teach-workbench .teach-pagination { margin-top: 32px; padding: 20px 0 0; }
+
+/* 跨分页全选入口独立于右侧工具栏，与第一张卡片和页面内容左对齐。 */
+.teach-batch-selection-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 16px; }
+.teach-workbench .teach-batch-select-all { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--ui-text); font: inherit; font-size: 14px; font-weight: 400; line-height: 22px; cursor: pointer; }
+.teach-batch-select-all:disabled { opacity: .5; cursor: not-allowed; }
+.teach-batch-select-all:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 3px; }
+.teach-batch-select-all .teach-course-select-empty { flex: none; position: relative; }
+.teach-batch-select-all .is-mixed { border-color: var(--ui-accent); background: var(--ui-accent); }
+.teach-batch-select-all .is-mixed::after { content: ''; position: absolute; width: 10px; height: 2px; top: 8px; left: 4px; background: #fff; }
+.teach-batch-selection-note { color: var(--ui-muted); font-size: 13px; line-height: 22px; }
+.teach-batch-selection-error { color: var(--ui-danger); font-size: 13px; line-height: 22px; }
+.teach-course-select:disabled { opacity: .5; cursor: not-allowed; }

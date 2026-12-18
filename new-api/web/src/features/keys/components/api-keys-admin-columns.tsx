@@ -1,0 +1,205 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+import type { ColumnDef } from '@tanstack/react-table'
+import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { StatusBadge } from '@/components/status-badge'
+import { useMediaQuery } from '@/hooks'
+import { toIntlLocale } from '@/i18n/languages'
+import { getCurrencyDisplay } from '@/lib/currency'
+import { useSystemConfigStore } from '@/stores/system-config-store'
+
+import { API_KEY_STATUSES } from '../constants'
+import type { AdminApiKey } from '../types'
+import { ApiKeyGroupCell } from './api-key-group-cell'
+import { ApiKeyQuotaCell } from './api-key-quota-cell'
+import {
+  ApiKeyActivityCell,
+  ApiKeyTimestampCell,
+} from './api-key-timestamp-cell'
+import {
+  ApiKeyCell,
+  IpRestrictionsCell,
+  ModelLimitsCell,
+} from './api-keys-cells'
+import { useGroupRatios } from './api-keys-columns'
+
+// Read-only cross-user columns for admins: no selection, no row actions. The key
+// column reuses ApiKeyCell (masked value + reveal popover + copy button); the
+// masked value comes from the admin list endpoint, and revealing the plaintext
+// goes through POST /api/token/:id/key which admins may call cross-user.
+export function useAdminApiKeysColumns(now: number): ColumnDef<AdminApiKey>[] {
+  const { t, i18n } = useTranslation()
+  useSystemConfigStore((state) => state.config.currency)
+  const { meta: currency } = getCurrencyDisplay()
+  const quotaUnit = currency.kind === 'tokens' ? t('Tokens') : currency.symbol
+  const groupRatios = useGroupRatios()
+  const shouldReduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const locale = toIntlLocale(i18n.resolvedLanguage || i18n.language)
+  return useMemo<ColumnDef<AdminApiKey>[]>(
+    () => [
+      {
+        accessorKey: 'name',
+        header: t('Name'),
+        cell: ({ row }) => (
+          <span className='font-medium'>{row.getValue('name')}</span>
+        ),
+        size: 180,
+        meta: { mobileTitle: true },
+      },
+      {
+        accessorKey: 'status',
+        header: t('Status'),
+        cell: ({ row }) => {
+          const statusConfig =
+            API_KEY_STATUSES[row.getValue('status') as number]
+          if (!statusConfig) return null
+          return (
+            <StatusBadge
+              label={t(statusConfig.label)}
+              variant={statusConfig.variant}
+              copyable={false}
+              className='-ml-1.5'
+            />
+          )
+        },
+        size: 120,
+        meta: { mobileBadge: true },
+      },
+      {
+        id: 'key',
+        accessorKey: 'key',
+        header: t('API Key'),
+        cell: ({ row }) => <ApiKeyCell apiKey={row.original} />,
+        enableSorting: false,
+        size: 220,
+      },
+      {
+        accessorKey: 'username',
+        header: t('Owner'),
+        cell: ({ row }) => {
+          const apiKey = row.original
+          const displayName = apiKey.display_name || ''
+          const hasDistinctDisplayName =
+            displayName !== '' && displayName !== apiKey.username
+          return (
+            <div className='flex min-w-0 flex-col'>
+              <span className='truncate text-sm'>{apiKey.username}</span>
+              {hasDistinctDisplayName && (
+                <span className='text-muted-foreground truncate text-xs'>
+                  {displayName}
+                </span>
+              )}
+            </div>
+          )
+        },
+        size: 180,
+      },
+      {
+        id: 'quota',
+        accessorKey: 'remain_quota',
+        header: `${t('Quota')} (${quotaUnit})`,
+        cell: ({ row }) => <ApiKeyQuotaCell apiKey={row.original} now={now} />,
+        size: 260,
+        minSize: 260,
+        meta: { mobileHidden: true },
+      },
+      {
+        accessorKey: 'group',
+        header: t('Group'),
+        cell: ({ row }) => {
+          const apiKey = row.original
+          const group = row.getValue('group') as string
+          return (
+            <ApiKeyGroupCell
+              group={group}
+              ratio={groupRatios[group]}
+              crossGroupRetry={apiKey.cross_group_retry}
+              shouldReduceMotion={shouldReduceMotion}
+            />
+          )
+        },
+        size: 220,
+        meta: { mobileHidden: true },
+      },
+      {
+        id: 'model_limits',
+        accessorKey: 'model_limits',
+        header: t('Models'),
+        cell: ({ row }) => <ModelLimitsCell apiKey={row.original} />,
+        enableSorting: false,
+        size: 160,
+        meta: { mobileHidden: true },
+      },
+      {
+        id: 'allow_ips',
+        accessorKey: 'allow_ips',
+        header: t('IP Restriction'),
+        cell: ({ row }) => <IpRestrictionsCell apiKey={row.original} />,
+        enableSorting: false,
+        size: 160,
+        meta: { mobileHidden: true },
+      },
+      {
+        id: 'activity_time',
+        accessorKey: 'created_time',
+        header: t('Time'),
+        cell: ({ row }) => (
+          <ApiKeyActivityCell apiKey={row.original} now={now} />
+        ),
+        size: 220,
+        meta: { mobileHidden: true },
+      },
+      {
+        accessorKey: 'expired_time',
+        header: t('Expires'),
+        cell: ({ row }) => {
+          const expiredTime = row.getValue('expired_time') as number
+          if (expiredTime === -1) {
+            return (
+              <StatusBadge
+                label={t('Never')}
+                variant='neutral'
+                copyable={false}
+                className='-ml-1.5'
+              />
+            )
+          }
+          return (
+            <ApiKeyTimestampCell
+              timestamp={expiredTime}
+              now={now}
+              locale={locale}
+              justNowLabel={t('Just now')}
+              className={
+                expiredTime * 1000 <= now
+                  ? 'text-destructive'
+                  : 'text-muted-foreground'
+              }
+            />
+          )
+        },
+        size: 180,
+        meta: { mobileHidden: true },
+      },
+    ],
+    [t, quotaUnit, now, groupRatios, shouldReduceMotion, locale]
+  )
+}

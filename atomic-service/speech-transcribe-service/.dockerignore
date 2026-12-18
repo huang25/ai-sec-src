@@ -1,0 +1,10 @@
+# 构建上下文排除清单
+# models/ 通过 bind mount 挂载到 /models，不进镜像
+models/
+output/
+uploads/
+logs/
+__pycache__/
+*.pyc
+.temp/
+.env

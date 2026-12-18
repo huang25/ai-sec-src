@@ -1,0 +1,13 @@
+# video-frame-service 依赖
+# 安装：pip install -r requirements.txt
+
+# Web 框架
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.6
+
+# 抽帧引擎
+claude-real-video
+
+# 只安装 crv 的基础抽帧依赖；本服务使用 --no-transcribe，不安装语音识别扩展或 torch。
+# ffmpeg / ffprobe 为系统级依赖，Docker 镜像已内置，需加入 PATH。

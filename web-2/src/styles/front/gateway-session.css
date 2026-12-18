@@ -1,0 +1,51 @@
+/* D26 target adaptation of the repository conversation-log layout. Runtime tokens unchanged. */
+.console-v02 .gateway-session-log-table{min-width:1290px;table-layout:fixed;width:100%}
+.console-v02 .gateway-session-log-table th,.console-v02 .gateway-session-log-table td{padding:16px 10px;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.console-v02 .gateway-session-log-table th:last-child,.console-v02 .gateway-session-log-table td:last-child{position:sticky;right:0;background:white;z-index:2;box-shadow:-6px 0 10px -10px #405b82}
+.console-v02 .gateway-session-log-table th:last-child{background:#f7f9fd}
+.console-v02 .gateway-session-log-table .review-row-actions{gap:10px;flex-wrap:nowrap;white-space:nowrap}
+.console-v02 .gateway-session-log-table .review-row-actions button{font-size:12px}
+.console-v02 .gateway-session-log-table .session-cell-clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.console-v02 .gateway-session-log-table .badge{display:block;width:fit-content;margin-top:5px;font-size:10px}
+.ay-page.console-v02 .modal:has(.gateway-session-trace){width:min(1120px,calc(100vw - 40px));max-width:1120px}
+.console-v02 .session-group-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0;font-size:13px}
+.console-v02 .session-group-heading>strong{overflow-wrap:anywhere}
+.console-v02 .session-group-heading>.muted{margin-left:auto;font-size:12px}
+.console-v02 .session-trace-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:start}
+.console-v02 .session-turn-nav{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto}
+.console-v02 .session-turn-card{display:flex;flex-direction:column;gap:10px;background:white;border:1px solid var(--ay-border,#dce5f1);border-radius:8px;padding:14px 12px;cursor:pointer;text-align:left;color:inherit}
+.console-v02 .session-turn-card:hover{background:#f7faff}.console-v02 .session-turn-card.active{border-color:var(--ay-action);background:#f0f5ff}
+.console-v02 .session-turn-card>span:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.console-v02 .session-turn-card strong{font-size:13px}.console-v02 .session-turn-card small{font-size:11px;color:var(--ay-muted)}
+.console-v02 .session-turn-model{font-size:12px;overflow-wrap:anywhere}
+.console-v02 .session-turn-tools{display:flex;gap:5px;flex-wrap:wrap}.console-v02 .session-turn-tools>.badge{font-size:10px;font-style:normal;white-space:normal;overflow-wrap:anywhere}
+.console-v02 .session-turn-time{font-size:11px;line-height:1.7;color:var(--ay-muted)}
+.console-v02 .session-turn-detail{min-width:0;max-height:60vh;overflow:auto;padding-right:6px}
+.console-v02 .session-turn-metadata{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid var(--ay-border,#dce5f1);border-radius:8px;overflow:hidden}
+.console-v02 .session-turn-metadata>div{min-width:0;padding:11px 12px;border-bottom:1px solid #edf1f7}
+.console-v02 .session-turn-metadata dt{font-size:11px;color:var(--ay-muted);margin-bottom:7px}.console-v02 .session-turn-metadata dd{font-size:12px;margin:0;overflow-wrap:anywhere}
+.console-v02 .session-increment-note{font-size:11px;line-height:1.8;color:var(--ay-muted);margin:16px 0}
+.console-v02 .session-message-title{font-size:14px;margin:20px 0 12px}
+.console-v02 .session-messages{display:grid;gap:10px}.console-v02 .session-message{border:1px solid var(--ay-border,#dce5f1);border-radius:8px;padding:14px;min-width:0}
+.console-v02 .session-message-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.console-v02 .session-message-head code{font-size:11px;color:var(--ay-muted);overflow-wrap:anywhere}
+.console-v02 .session-message-content{font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}
+.console-v02 .session-tool-result{background:#fffdf5;border-color:#ecdfb5}
+.console-v02 .session-tool-call{margin-top:12px;padding:12px;background:#f6f8fc;border-radius:6px}
+.console-v02 .session-tool-call strong{font-size:12px;display:block}.console-v02 .session-tool-call small{font-size:11px;color:var(--ay-muted);display:block;margin-top:6px}
+.console-v02 .session-tool-call pre,.console-v02 .session-raw-json pre{font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0}
+.console-v02 .session-raw-json{margin-top:12px;border:1px solid #edf1f7;border-radius:6px;padding:12px;font-size:12px}.console-v02 .session-raw-json summary{cursor:pointer;color:var(--ay-action)}
+.console-v02 .session-trace-empty{text-align:center;padding:40px 18px;color:var(--ay-muted)}.console-v02 .session-trace-empty>.icon{width:30px;height:30px}.console-v02 .session-trace-empty h3{font-size:15px}.console-v02 .session-trace-empty p{font-size:12px;line-height:1.8}
+@media(max-width:760px){.console-v02 .session-trace-layout{grid-template-columns:1fr}.console-v02 .session-turn-nav{flex-direction:row;max-height:none;overflow-x:auto}.console-v02 .session-turn-card{flex:0 0 190px}.console-v02 .session-turn-metadata{grid-template-columns:repeat(2,minmax(0,1fr))}.console-v02 .session-turn-detail{max-height:none;padding-right:0}}
+@media(prefers-reduced-motion:reduce){.console-v02 .session-turn-card{transition:none}}
+/* Keep conversation header and turn navigation stable while browsing a long turn. */
+@media(min-width:761px){
+ .ay-page.console-v02 .modal.session-trace-modal{height:min(900px,calc(100vh - 48px))}
+ .ay-page.console-v02 .session-trace-modal .modal-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:18px 24px}
+ .console-v02 .gateway-session-trace{flex:1;min-height:0;display:flex;flex-direction:column}
+ .console-v02 .gateway-session-trace>.callout{flex-shrink:0;margin:0 0 8px}
+ .console-v02 .session-trace-group{display:flex;flex-direction:column;min-height:0;flex:1}
+ .console-v02 .session-group-heading{flex-shrink:0;margin:8px 0 12px}
+ .console-v02 .session-trace-layout{flex:1;min-height:0;overflow:hidden;align-items:stretch}
+ .console-v02 .session-turn-nav,.console-v02 .session-turn-detail{max-height:none;min-height:0;overflow-y:auto}
+ .console-v02 .session-turn-card{flex-shrink:0}
+}

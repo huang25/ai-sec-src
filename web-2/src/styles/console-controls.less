@@ -1,0 +1,255 @@
+// Semi 的下拉面板挂载在 body，控件和面板共用控制台主题。
+html:not(.dark) body:has(.figma-console-scope) {
+  --semi-color-primary: var(--ui-accent);
+  --semi-color-primary-hover: var(--ui-accent-hover);
+  --semi-color-primary-active: var(--ui-accent);
+  --semi-color-success: var(--ui-success);
+  --semi-color-success-light-default: color-mix(in srgb, var(--ui-success) 10%, transparent);
+  --semi-color-warning: var(--ui-warning);
+  --semi-color-warning-light-default: color-mix(in srgb, var(--ui-warning) 10%, transparent);
+  --semi-color-danger: var(--ui-danger);
+  --semi-color-danger-light-default: color-mix(in srgb, var(--ui-danger) 10%, transparent);
+  --semi-color-primary-light-default: var(--ui-accent-tint);
+  --semi-color-primary-light-hover: var(--ui-accent-tint);
+  --semi-color-focus-border: var(--ui-accent);
+  --semi-color-border: var(--ui-line);
+  --semi-color-fill-0: var(--ui-control-fill);
+  --semi-color-fill-1: var(--ui-control-hover);
+  --semi-color-bg-0: var(--ui-surface);
+  --semi-color-bg-3: var(--ui-surface);
+  --semi-color-text-0: var(--ui-text);
+  --semi-color-text-1: var(--ui-secondary);
+  --semi-color-text-2: var(--ui-muted);
+  --semi-color-text-3: var(--ui-muted);
+  --semi-border-radius-small: var(--ui-control-radius);
+
+  :is(.ant-tag-success, .ant-tag-green) { color: var(--ui-success); }
+  :is(.ant-tag-warning, .ant-tag-yellow, .ant-tag-gold, .ant-tag-orange) { color: var(--ui-warning); }
+  :is(.ant-tag-error, .ant-tag-red, .ant-tag-volcano) { color: var(--ui-danger); }
+  :is(.ant-tag-success, .ant-tag-green, .ant-tag-warning, .ant-tag-yellow, .ant-tag-gold,
+      .ant-tag-orange, .ant-tag-error, .ant-tag-red, .ant-tag-volcano) {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+
+    &:not(.ant-tag-borderless) { border-color: currentColor; }
+  }
+
+  .gateway-dialog .ant-btn-dangerous { color: var(--ui-danger); }
+  .gateway-dialog .ant-btn-primary.ant-btn-dangerous { background: var(--ui-danger); color: #fff; }
+
+  :is(.ant-input-affix-wrapper, .ant-picker, .ant-select:not(.ant-select-customize-input) .ant-select-selector) {
+    background-color: var(--ui-control-fill);
+  }
+
+  :is(input, textarea).ant-input {
+    background-color: var(--ui-control-fill);
+  }
+
+  // 复合控件由外框承载底色、边框和焦点，内部输入区保持透明。
+  :is(.ant-input-affix-wrapper, .ant-input-number, .ant-select, .ant-picker, .ant-mentions,
+      .semi-input-wrapper, .semi-select, .semi-datepicker) :is(input, textarea) {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  // 覆盖原型给原生输入元素添加的粗描边，保留组件库自身的外框焦点状态。
+  :is(.ant-input, .ant-input-number-input, .ant-select-selection-search-input,
+      .ant-cascader-input, .semi-input, .semi-select, .semi-datepicker-range-input):focus-visible,
+  .ant-picker input:focus-visible {
+    outline: none;
+  }
+
+  .ant-btn-default:not(:disabled, .ant-btn-dangerous, .ant-btn-background-ghost) {
+    background-color: var(--ui-control-fill);
+    border-color: var(--ui-line);
+    color: var(--ui-secondary);
+
+    &:hover, &:focus-visible {
+      background-color: var(--ui-control-hover);
+      border-color: var(--ui-accent);
+      color: var(--ui-accent);
+    }
+  }
+
+}
+
+body:has(.figma-console-scope) .ant-btn-primary:not(:disabled, .ant-btn-dangerous, .ant-btn-background-ghost) {
+  background: var(--ui-primary-gradient);
+  border-color: transparent;
+  box-shadow: none;
+  color: #fff;
+
+  &:hover, &:focus-visible { filter: brightness(.96); }
+}
+
+.console-control.semi-input-wrapper,
+.console-control.semi-select {
+  min-height: var(--ui-control-height);
+  border-radius: var(--ui-control-radius);
+  font-size: 13px;
+}
+
+.console-control.semi-input-wrapper .semi-input-prefix { padding-inline-start: 10px; color: var(--semi-color-text-2); }
+.console-search.semi-input-wrapper .semi-input-prefix { padding-inline-end: 8px; }
+.console-search.semi-input-wrapper .semi-input { padding-inline-start: 0; }
+.console-control.semi-input-wrapper .semi-input { height: calc(var(--ui-control-height) - 2px); min-height: 0; font-size: inherit; }
+.console-control.semi-select .semi-select-selection { min-height: calc(var(--ui-control-height) - 2px); }
+.console-control.semi-select { max-width: 100%; }
+.console-select-field { display: contents; }
+label > .console-select-field > .console-control.semi-select { width: 100%; }
+
+// ConsoleSelect 弹层（挂载在 body，用 dropdown-class-name="console-select-dropdown" 显式开启）：
+// 搜索命中词与普通选项保持同一字体与基线，只保留强调色。Semi 用
+// <mark class="semi-highlight-tag semi-select-option-keyword"> 包裹命中片段，默认的高亮底色、
+// 加粗以及 flex 项拉伸会让命中/未命中部分的字高与基线不一致，看起来与未搜索时的选项不是一套样式。
+.console-select-dropdown :is(mark, .semi-highlight-tag, .semi-select-option-keyword, .semi-select-keyword) {
+  align-self: baseline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ui-accent, #4a53f8);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  vertical-align: baseline;
+}
+// 选项文案容器改回行内排版，命中片段按普通文字参与换行，不再作为 flex 项被拉伸。
+.console-select-dropdown .semi-select-option-text { display: block; white-space: pre-wrap; }
+.console-date-field { display: contents; }
+.console-date {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  &.date-range-control { width: 260px; }
+
+  :is(.semi-datepicker-range-input, .semi-datepicker-input:not(.semi-datepicker-range-input) > .semi-input-wrapper) {
+    height: var(--ui-control-height);
+    font-size: 13px;
+  }
+
+  .semi-input-wrapper { width: 100%; min-width: 0; }
+
+  // 模块里的通用 input 规则不能在 Semi 触发器内部再画一层边框。
+  .semi-input-wrapper input.semi-input {
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: inherit;
+  }
+
+  .semi-datepicker-range-input-wrapper {
+    min-width: 0;
+    padding-inline: 6px;
+  }
+
+  .semi-datepicker-range-input-wrapper input.semi-input { padding-inline: 4px; }
+}
+
+@media (max-width: 620px) {
+  .console-date-panel .semi-datepicker-month-grid:is([x-type='dateRange'], [x-type='dateTimeRange']) {
+    flex-direction: column;
+    max-height: 52dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.figma-console-scope .console-v02 .console-control.semi-input-wrapper:is(.search-input, .doc-canvas-search) {
+  gap: 0;
+  padding: 0;
+  outline: none;
+  background: var(--semi-color-fill-0);
+  border-color: transparent;
+
+  &:focus-within { border-color: var(--ui-accent); }
+  .semi-input { padding-inline: 8px; }
+}
+
+// 文本、密码、搜索和多行输入统一复用 Semi，清除按钮保留在内容右侧。
+.console-control.console-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--ui-font-body, 14px);
+  --semi-color-primary: var(--ui-accent, #4a53f8);
+  --semi-color-focus-border: var(--ui-accent, #4a53f8);
+}
+.console-control.console-input.semi-input-wrapper {
+  height: var(--ui-control-height, 38px);
+  min-height: var(--ui-control-height, 38px);
+  border-radius: var(--ui-control-radius, 6px);
+  .semi-input-clearbtn { flex: 0 0 auto; margin-inline: 4px 8px; }
+  .semi-input-prefix, .semi-input-suffix { display: inline-flex; align-items: center; }
+}
+.console-control.console-input.semi-input-wrapper-large { height: 44px; min-height: 44px; }
+.console-control.console-input.semi-input-wrapper-readonly .semi-input-clearbtn,
+.console-control.console-input.semi-input-wrapper-disabled .semi-input-clearbtn { display: none; }
+.console-control.console-input.semi-input-textarea-wrapper {
+  border-radius: var(--ui-control-radius, 6px);
+  .semi-input-textarea { font-size: var(--ui-font-body, 14px); line-height: 22px; }
+}
+body:has(.figma-console-scope) .ant-form-item-has-error .console-input {
+  border-color: var(--ui-danger);
+}
+// 历史页面的原生 input 规则不能覆盖公共输入组件的字号和边框。
+body:has(.figma-console-scope) .console-input.semi-input-wrapper .semi-input {
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--ui-font-body, 14px);
+  font-weight: 400;
+  line-height: 22px;
+}
+// 公共控件内部布局不继承原生表单 label/input 的块级排版。
+body:has(.figma-console-scope) .console-control.console-input.semi-input-wrapper {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  > input.semi-input {
+    flex: 1 1 0;
+    width: 0 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  > :is(.semi-input-clearbtn, .semi-input-modebtn, .semi-input-suffix, .semi-input-prefix) {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    align-self: center;
+    margin-block: 0 !important;
+  }
+  > .semi-input-clearbtn-hidden,
+  &.semi-input-wrapper-readonly > .semi-input-clearbtn,
+  &.semi-input-wrapper-disabled > .semi-input-clearbtn { display: none !important; }
+}
+body:has(.figma-console-scope) .console-control.console-input.semi-input-textarea-wrapper {
+  display: block !important;
+  height: auto !important;
+  padding: 0 !important;
+  textarea.semi-input-textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 84px;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    border: 0 !important;
+    border-radius: inherit;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 22px;
+  }
+}

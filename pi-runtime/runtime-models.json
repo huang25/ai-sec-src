@@ -1,0 +1,12 @@
+{
+  "default": "ollama/qwen3.6:35b",
+  "providers": {
+    "ollama": {
+      "name": "Local validation only",
+      "baseUrl": "$OLLAMA_BASE_URL",
+      "api": "openai-completions",
+      "apiKey": "ollama-local",
+      "models": [{ "id": "qwen3.6:35b", "reasoning": true, "input": ["text"], "contextWindow": 32768, "maxTokens": 8192 }]
+    }
+  }
+}

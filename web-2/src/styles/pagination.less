@@ -1,0 +1,50 @@
+// 公共分页、独立业务分页与系统表格分页统一使用 24px 内容间距。
+body:has(.figma-console-scope) {
+  --ui-pagination-active-bg: #f2f3f7;
+  --ui-pagination-active-text: #1a1a1a;
+
+  .console-pagination.semi-page {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 13px;
+
+    .semi-page-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      min-height: 34px;
+      margin: 0;
+      border-radius: var(--ui-control-radius);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 32px;
+    }
+
+    .semi-page-item-active {
+      background: var(--ui-pagination-active-bg);
+      border-color: transparent;
+      color: var(--ui-pagination-active-text);
+
+      &:hover, &:focus, &:focus-visible {
+        background: var(--ui-pagination-active-bg);
+        border-color: transparent;
+        color: var(--ui-pagination-active-text);
+      }
+
+      a, a:hover, a:focus {
+        color: inherit;
+      }
+    }
+  }
+
+  :is(.table-footer, .doc-pager, .teach-pagination, .console-pagination.pager) {
+    margin-top: 24px !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
+    min-height: 0;
+  }
+}

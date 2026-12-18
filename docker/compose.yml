@@ -1,0 +1,261 @@
+name: ai-sec-src
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    environment:
+      TZ: Asia/Shanghai
+      POSTGRES_USER: ${POSTGRES_USER:-newapi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请配置 .env 的 POSTGRES_PASSWORD}
+      POSTGRES_DB: newapi
+      NEST_DB_DATABASE: nest_admin
+      PLATFORM_ADMIN_USERNAME: ${PLATFORM_ADMIN_USERNAME:-admin}
+      PLATFORM_ADMIN_PASSWORD: ${PLATFORM_ADMIN_PASSWORD:?Set PLATFORM_ADMIN_PASSWORD}
+    volumes:
+    - pg_data:/var/lib/postgresql/data
+    - ./init-postgres.sh:/docker-entrypoint-initdb.d/10-platform.sh:ro
+    - ../init-sql:/platform-sql:ro
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  redis:
+    image: ${REDIS_IMAGE:-redis:7-alpine}
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    - --requirepass
+    - ${REDIS_PASSWORD:?请配置 .env 的 REDIS_PASSWORD}
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+    - redis_data:/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - redis-cli --no-auth-warning -a "$$REDIS_PASSWORD" ping | grep PONG
+      interval: 10s
+      timeout: 3s
+      retries: 12
+  # Alpine MinIO runs as UID 100/GID 101; a fresh named volume is root-owned.
+  # Set ownership once before starting MinIO, which retains its non-root user.
+
+  minio-init:
+    image: ${MINIO_IMAGE:-alpine/minio:RELEASE.2025-10-15T17-29-55Z}
+    user: '0:0'
+    restart: 'no'
+    network_mode: none
+    entrypoint: ['/bin/sh', '-ec']
+    command:
+    - |
+      owner="$$(id -u minio):$$(id -g minio)"
+      if [ "$$(stat -c '%u:%g' /data)" != "$$owner" ]; then
+        chown -R "$$owner" /data
+      fi
+    volumes:
+    - minio_data:/data
+
+  minio:
+    image: ${MINIO_IMAGE:-alpine/minio:RELEASE.2025-10-15T17-29-55Z}
+    restart: unless-stopped
+    depends_on:
+      minio-init:
+        condition: service_completed_successfully
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    command:
+    - server
+    - /data
+    - --console-address
+    - :9001
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?请配置 .env 的 MINIO_ROOT_PASSWORD}
+    volumes:
+    - minio_data:/data
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:9000/minio/health/ready
+      interval: 15s
+      timeout: 5s
+      retries: 12
+
+  new-api:
+    image: ${NEWAPI_IMAGE:-ai-sec-src-new-api:local}
+    pull_policy: never
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Shanghai
+      SQL_DSN: postgresql://${POSTGRES_USER:-newapi}:${POSTGRES_PASSWORD}@postgres:5432/newapi?sslmode=disable
+      REDIS_CONN_STRING: redis://:${REDIS_PASSWORD}@redis:6379/1
+      SESSION_SECRET: ${SESSION_SECRET:?请配置 .env 的 SESSION_SECRET}
+      CRITICAL_RATE_LIMIT_ENABLE: 'false'
+      ERROR_LOG_ENABLED: 'true'
+    ports:
+    - 127.0.0.1:${NEWAPI_PORT:-3010}:3000
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -qO- http://localhost:3000/api/status >/dev/null 2>&1 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  nest-admin:
+    build:
+      context: ../nest-admin
+      dockerfile: Dockerfile
+    image: ${NEST_IMAGE:-ai-sec-src-nest-admin:local}
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    volumes:
+    - upload_data:/app/public/upload
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      new-api:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Shanghai
+      NODE_ENV: production
+      APP_PORT: '7001'
+      APP_BASE_URL: ${PUBLIC_BASE_URL:?请在环境文件中设置 PUBLIC_BASE_URL，如 https://ai.example.com}
+      MCP_SERVICE_URL: ${MCP_SERVICE_URL:-${PUBLIC_BASE_URL}/mcp}
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_DATABASE: nest_admin
+      DB_USERNAME: ${POSTGRES_USER:-newapi}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_SYNCHRONIZE: 'false'
+      DB_LOGGING: '["error"]'
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_DB: '0'
+      JWT_SECRET: ${JWT_SECRET:?请配置 .env 的 JWT_SECRET}
+      JWT_EXPIRE: ${JWT_EXPIRE:-86400}
+      REFRESH_TOKEN_SECRET: ${REFRESH_TOKEN_SECRET:?请配置 .env 的 REFRESH_TOKEN_SECRET}
+      REFRESH_TOKEN_EXPIRE: ${REFRESH_TOKEN_EXPIRE:-2592000}
+      NEWAPI_ADMIN_BASE_URL: http://new-api:3000
+      NEWAPI_ADMIN_USERNAME: ${NEWAPI_ADMIN_USERNAME:-root}
+      NEWAPI_ADMIN_PASSWORD: ${NEWAPI_ADMIN_PASSWORD:?请配置 new-api 管理员密码}
+      NEWAPI_DB_HOST: postgres
+      NEWAPI_DB_PORT: '5432'
+      NEWAPI_DB_DATABASE: newapi
+      NEWAPI_DB_USERNAME: ${POSTGRES_USER:-newapi}
+      NEWAPI_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      NEWAPI_USER_PASSWORD_SECRET: ${NEWAPI_USER_PASSWORD_SECRET:?请配置 .env 的 NEWAPI_USER_PASSWORD_SECRET}
+      NEWAPI_USER_INITIAL_QUOTA: ${NEWAPI_USER_INITIAL_QUOTA:-500000}
+      KEY_MAX_PER_USER: ${KEY_MAX_PER_USER:-20}
+      PI_RUNTIME_SUBMISSIONS_ENABLED: 'false'
+      PI_RUNTIME_RECOVERY_ENABLED: 'false'
+      GATEWAY_PUBLIC_BASE_URL: ${GATEWAY_PUBLIC_BASE_URL:-${PUBLIC_BASE_URL}/gateway/v1}
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_PUBLIC_DOMAIN: ${PUBLIC_BASE_URL}
+      MINIO_PRESIGN_TTL_SEC: ${MINIO_PRESIGN_TTL_SEC:-43200}
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: ${MINIO_BUCKET:-ai-sec}
+      DATASOURCE_SECRET_KEY: ${DATASOURCE_SECRET_KEY:?请配置数据源密钥}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?请配置独立的内部服务令牌}
+      SWAGGER_ENABLE: 'true'
+      SWAGGER_PATH: api-docs
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - node -e "fetch('http://127.0.0.1:7001/api/system/enterprise-config/public').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  web:
+    build:
+      context: ../web-2
+      dockerfile: Dockerfile
+    image: ${WEB_IMAGE:-ai-sec-src-web:local}
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -qO- http://127.0.0.1:80/ >/dev/null 2>&1 || exit 1
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  nginx:
+    image: ${NGINX_IMAGE:-nginx:1.27-alpine}
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    depends_on:
+      nest-admin:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+      new-api:
+        condition: service_healthy
+    volumes:
+    - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+    - ${HTTP_PORT:-8080}:80
+
+volumes:
+  pg_data:
+  redis_data:
+  minio_data:
+  upload_data:

@@ -1,0 +1,18 @@
+# speech-transcribe-service 依赖
+# 安装：pip install -r requirements.txt
+
+# Web 框架
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.6
+
+# 转录引擎（本地 FunASR；在线 remote 模式仅需 requests）
+# funasr 1.4+ 不再自动携带 torch，必须显式声明（CPU 版即可运行）
+funasr
+torch
+torchaudio
+requests>=2.25
+soundfile
+
+# 说明：GPU 推理请改用 CUDA 版 torch（pip install torch --index-url
+# https://download.pytorch.org/whl/cu121 重建镜像）。
